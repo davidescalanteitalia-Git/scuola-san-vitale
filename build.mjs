@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 const ORIGIN = 'https://scuolasanvitale.d4digitalstudio.it';
 const DEFAULT_LANG = 'it';
 const OG_LOCALE = { it: 'it_IT', es: 'es_ES', ar: 'ar_AR', ro: 'ro_RO', sq: 'sq_AL', zh: 'zh_CN', tl: 'tl_PH', uk: 'uk_UA', fr: 'fr_FR', en: 'en_GB' };
-const STATIC_FILES = ['test.html', 'materiale.html', 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'robots.txt'];
+const STATIC_FILES = ['test.html', 'materiale.html', 'verbi.html', 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'robots.txt'];
 const STATIC_DIRS = ['assets', 'audio'];
 
 const fail = (msg) => { console.error('build.mjs: ' + msg); process.exit(1); };
@@ -98,7 +98,7 @@ function buildPage(lang) {
 
   // The page now lives one folder down, so its relative links must point at the root.
   html = html.replace(/(?<![\w/.-])assets\//g, '/assets/');
-  html = html.replace(/href="(test|materiale)\.html"/g, 'href="/$1.html"');
+  html = html.replace(/href="(test|materiale|verbi)\.html"/g, 'href="/$1.html"');
   return html;
 }
 
@@ -108,7 +108,7 @@ function buildSitemap() {
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${langUrl(DEFAULT_LANG)}"/>`,
   ].join('\n');
   const homes = LANGS.map((lang) => `  <url>\n    <loc>${langUrl(lang)}</loc>\n${alternates}\n  </url>`);
-  const others = ['test.html', 'materiale.html'].map((file) => `  <url>\n    <loc>${ORIGIN}/${file}</loc>\n  </url>`);
+  const others = ['test.html', 'materiale.html', 'verbi.html'].map((file) => `  <url>\n    <loc>${ORIGIN}/${file}</loc>\n  </url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...homes, ...others].join('\n')}\n</urlset>\n`;
 }
 

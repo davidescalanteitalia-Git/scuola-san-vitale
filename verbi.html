@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verbi italiani: coniugazione interattiva — Scuola San Vitale</title>
+<meta name="description" content="Coniuga i verbi italiani in tempo reale, scopri quando usare ogni tempo e mettiti alla prova con esercizi gratuiti. Un servizio della Scuola San Vitale — Caritas Como.">
+<link rel="canonical" href="https://scuolasanvitale.d4digitalstudio.it/verbi.html">
+<meta property="og:site_name" content="Scuola San Vitale">
+<meta property="og:locale" content="it_IT">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Verbi italiani: coniugazione interattiva — Scuola San Vitale">
+<meta property="og:description" content="Coniuga i verbi italiani in tempo reale e mettiti alla prova con esercizi gratuiti, dal livello A1 al B1.">
+<meta property="og:url" content="https://scuolasanvitale.d4digitalstudio.it/verbi.html">
+<meta property="og:image" content="https://scuolasanvitale.d4digitalstudio.it/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Scuola San Vitale", "item": "https://scuolasanvitale.d4digitalstudio.it/" },
+    { "@type": "ListItem", "position": 2, "name": "Verbi italiani", "item": "https://scuolasanvitale.d4digitalstudio.it/verbi.html" }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap">
+<style>
+/* ── TOKEN SYSTEM: Italian tricolor identity (coerente con index.html / test.html / materiale.html) ── */
+:root {
+  --green-dark: #00843D;
+  --green-mid:  #00A651;
+  --green:      #009246;
+  --italian-red:#CE2B37;
+  --red-hover:  #A61F2B;
+  --cream:      #F5F7F5;
+  --white:      #FFFFFF;
+  --grey-50:    #F2F6F2;
+  --grey-100:   #E9F0EA;
+  --grey-200:   #D7E3D9;
+  --grey-400:   #788F7E;
+  --grey-600:   #526259;
+  --grey-800:   #1D3025;
+
+  --bg:        var(--white);
+  --bg-page:   var(--cream);
+  --fg:        var(--grey-800);
+  --fg-muted:  var(--grey-600);
+  --border:    var(--grey-200);
+  --card-bg:   var(--white);
+  --card-shadow: 0 2px 4px rgba(0,0,0,.06), 0 6px 18px rgba(0,0,0,.10), 0 16px 32px rgba(0,0,0,.07);
+  --card-hover:  0 4px 8px rgba(0,0,0,.08), 0 12px 28px rgba(0,0,0,.14), 0 24px 48px rgba(0,0,0,.09);
+
+  --radius:    12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 50px;
+  --tr: .22s cubic-bezier(.4,0,.2,1);
+
+  --verde:    #009246;
+  --bianco:   #FFFFFF;
+  --rosso-it: #CE2B37;
+
+  --correct:    #009246;
+  --correct-bg: #DFF3EA;
+  --wrong:      #9B1C1C;
+  --wrong-bg:   #FEE2E2;
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Public Sans', system-ui, sans-serif;
+  background: var(--bg-page);
+  color: var(--fg);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+h1,h2,h3,h4 { font-family: 'Poppins', sans-serif; line-height: 1.25; }
+button { cursor: pointer; font-family: inherit; border: none; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--green); color: #fff; }
+
+/* Browser surfaces: keep focus rings and tabular numerals on-brand, not browser defaults. */
+:focus-visible { outline: 3px solid var(--green-mid); outline-offset: 2px; }
+.conj-table td, .conj-table th, .verb-select { font-variant-numeric: tabular-nums; }
+
+.page-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ── TOPBAR ── */
+.tricolor-stripe {
+  height: 5px;
+  background: linear-gradient(90deg, var(--verde) 0% 33.33%, var(--bianco) 33.33% 66.67%, var(--rosso-it) 66.67% 100%);
+  position: sticky; top: 0; z-index: 101; flex-shrink: 0;
+}
+.topbar {
+  background: var(--green-dark); color: var(--white);
+  padding: 14px 0; position: sticky; top: 5px; z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,107,53,.35);
+}
+.topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap: wrap; }
+.topbar-brand { display:flex; align-items:center; gap:10px; font-family:'Poppins',sans-serif; font-weight:700; font-size:.95rem; letter-spacing:-.01em; }
+.topbar-back {
+  display: inline-flex; align-items: center; min-height: 44px;
+  background: rgba(255,255,255,.12); color: var(--white);
+  padding: 7px 16px; border-radius: var(--radius-pill);
+  font-size: .82rem; font-weight: 600; transition: background var(--tr);
+  border: 1px solid rgba(255,255,255,.18);
+}
+.topbar-back:hover { background: rgba(255,255,255,.22); }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green) 100%);
+  color: var(--white); padding: 52px 0 44px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(255,255,255,.07)'/%3E%3C/svg%3E") repeat;
+}
+.hero-inner { position: relative; }
+.hero-flag { font-size: 2.6rem; margin-bottom: 12px; display:block; }
+.hero h1 { font-size: clamp(1.6rem, 4.6vw, 2.5rem); font-weight: 800; margin-bottom: 10px; }
+.hero h1 span { color: var(--italian-red); }
+.hero p { font-size: clamp(.9rem, 2.4vw, 1.05rem); opacity:.9; max-width: 600px; margin: 0 auto 26px; }
+.hero-badges { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.badge { background: rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); color:var(--white); padding:5px 14px; border-radius:var(--radius-pill); font-size:.78rem; font-weight:600; }
+
+/* ── SECTION LABELS ── */
+.section { padding: 44px 0; }
+.section-label {
+  font-family:'Poppins',sans-serif; font-size:.7rem; font-weight:700; letter-spacing:.12em;
+  text-transform:uppercase; color: var(--green-dark); margin-bottom: 10px; text-align:center;
+}
+.section-title { font-size: clamp(1.3rem,3.4vw,1.9rem); font-weight:800; color: var(--grey-800); text-align:center; margin-bottom: 14px; }
+.section-desc { font-size: .98rem; color: var(--fg-muted); text-align:center; max-width: 640px; margin: 0 auto; }
+
+/* ── TENSE TABS ── */
+.tense-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin: 26px 0 0; }
+.tense-tab {
+  background: var(--card-bg); border: 2px solid var(--border); color: var(--fg-muted);
+  padding: 9px 18px; min-height: 44px; border-radius: var(--radius-pill); font-size:.85rem; font-weight:700;
+  transition: border-color var(--tr), color var(--tr), background var(--tr);
+}
+.tense-tab:hover { border-color: var(--green-dark); color: var(--green-dark); }
+.tense-tab.active { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+
+/* ── CONJUGATOR ── */
+.conjugator {
+  max-width: 820px; margin: 26px auto 0;
+  background: var(--card-bg); border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow); padding: 26px 26px 22px;
+}
+.conjugator__controls { display:flex; flex-wrap:wrap; gap: 14px; align-items:flex-end; margin-bottom: 18px; }
+/* Width, not flex-basis: the column layout at 600px would otherwise read
+   this 220 as a height (flex-basis follows the main axis, which flips). */
+.conjugator__field { width: 100%; max-width: 320px; }
+.conjugator__field label {
+  display:block; font-size:.74rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+  color: var(--green-dark); margin-bottom: 6px;
+}
+.verb-select {
+  width:100%; min-height: 48px; padding: 10px 14px; border-radius: var(--radius);
+  border: 2px solid var(--border); background: var(--grey-50); color: var(--fg);
+  font-family: inherit; font-size: 1rem; font-weight: 600; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23526259' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+  transition: border-color var(--tr);
+}
+.verb-select:hover, .verb-select:focus-visible { border-color: var(--green-dark); }
+.conjugator__use {
+  background: var(--grey-50); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 16px; font-size: .88rem; color: var(--fg-muted); margin-bottom: 18px;
+}
+.conjugator__use strong { color: var(--green-dark); }
+
+.conj-table { width:100%; border-collapse: collapse; }
+.conj-table th {
+  text-align:left; padding: 0 6px 8px; font-size:.72rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.06em; color: var(--green-dark); border-bottom: 2px solid var(--border);
+}
+.conj-table td { padding: 10px 6px; border-bottom: 1px solid var(--border); font-size: .98rem; }
+.conj-table tr:last-child td { border-bottom: none; }
+.conj-table td:first-child { color: var(--fg-muted); font-size: .84rem; width: 110px; }
+.conj-table td:last-child { font-weight: 700; color: var(--green-dark); }
+.conj-table--imperative td:first-child { width: 150px; }
+
+/* ── QUIZ ── */
+.quiz-card {
+  background: var(--card-bg); border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow); padding: 24px 26px; margin: 0 auto;
+  max-width: 640px;
+}
+.quiz-meta { display:flex; justify-content:space-between; align-items:center; font-size:.82rem; color: var(--fg-muted); font-weight:700; margin-bottom: 14px; }
+.quiz-score-live { color: var(--green-dark); }
+.quiz-progress-track { height:6px; background: var(--grey-100); border-radius: var(--radius-pill); overflow:hidden; margin-bottom: 20px; }
+.quiz-progress-fill { height:100%; width:0%; background: linear-gradient(90deg, var(--green-dark), var(--green)); border-radius: var(--radius-pill); transition: width .4s ease; }
+.quiz-sentence { font-size: 1.08rem; font-weight: 600; color: var(--grey-800); margin-bottom: 18px; line-height: 1.5; }
+.quiz-sentence .hint { display:block; font-size:.8rem; font-weight:600; color: var(--fg-muted); margin-top: 6px; }
+.quiz-options { display:grid; gap: 10px; margin-bottom: 4px; }
+.quiz-opt {
+  display:block; width:100%; text-align:left; background: var(--grey-50); border: 2px solid var(--border);
+  border-radius: var(--radius); padding: 12px 16px; min-height: 48px; font-size: .96rem; font-weight:600; color: var(--fg);
+  transition: border-color var(--tr), background var(--tr);
+}
+.quiz-opt:hover:not(:disabled) { border-color: var(--green-dark); background: #fff; }
+.quiz-opt.correct { border-color: var(--correct); background: var(--correct-bg); color: var(--correct); }
+.quiz-opt.wrong { border-color: var(--wrong); background: var(--wrong-bg); color: var(--wrong); }
+.quiz-opt:disabled { cursor: default; }
+.quiz-input-row { display:flex; gap: 10px; flex-wrap: wrap; }
+.quiz-input {
+  flex: 1 1 200px; min-height: 48px; padding: 10px 16px; border-radius: var(--radius);
+  border: 2px solid var(--border); font-family: inherit; font-size: 1rem; color: var(--fg); background: var(--grey-50);
+}
+.quiz-input:focus-visible { border-color: var(--green-dark); background: #fff; }
+.quiz-input.correct { border-color: var(--correct); background: var(--correct-bg); }
+.quiz-input.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+.quiz-check {
+  background: var(--green-dark); color:#fff; font-weight:700; font-size:.92rem;
+  padding: 12px 22px; min-height: 48px; border-radius: var(--radius-pill); flex-shrink:0;
+  transition: background var(--tr);
+}
+.quiz-check:hover { background: var(--red-hover); }
+.quiz-feedback { display:none; gap: 12px; align-items:flex-start; margin-top: 18px; padding: 16px 18px; border-radius: var(--radius); }
+.quiz-feedback.show { display:flex; }
+.quiz-feedback.correct-fb { background: var(--correct-bg); }
+.quiz-feedback.wrong-fb { background: var(--wrong-bg); }
+.quiz-feedback-icon { font-size: 1.3rem; line-height:1; flex-shrink:0; }
+.quiz-feedback strong { display:block; margin-bottom: 4px; }
+.quiz-feedback.correct-fb strong { color: var(--correct); }
+.quiz-feedback.wrong-fb strong { color: var(--wrong); }
+.quiz-feedback span { font-size: .88rem; color: var(--fg-muted); }
+.quiz-next {
+  display:none; margin-top: 18px; background: var(--italian-red); color:#fff; font-weight:700; font-size:.92rem;
+  padding: 12px 26px; min-height: 48px; border-radius: var(--radius-pill); width:100%;
+  transition: background var(--tr);
+}
+.quiz-next.show { display:block; }
+.quiz-next:hover { background: var(--red-hover); }
+.quiz-result { text-align:center; padding: 10px 0; }
+.quiz-result__emoji { font-size: 2.6rem; display:block; margin-bottom: 8px; }
+.quiz-result__score { font-size: 1.6rem; font-weight: 800; color: var(--green-dark); margin-bottom: 6px; }
+.quiz-result__msg { color: var(--fg-muted); font-size: .94rem; margin-bottom: 18px; }
+.quiz-restart {
+  background: var(--green-dark); color:#fff; font-weight:700; font-size:.9rem;
+  padding: 12px 24px; min-height: 48px; border-radius: var(--radius-pill);
+}
+.quiz-restart:hover { background: var(--red-hover); }
+
+/* ── CTA FOOTER ── */
+.cta-footer { background: var(--grey-800); color: var(--white); padding: 40px 0; text-align:center; }
+.cta-footer h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.cta-footer p { color: rgba(255,255,255,.75); font-size:.9rem; margin-bottom: 20px; }
+.cta-row { display:flex; flex-wrap:wrap; justify-content:center; gap: 12px; }
+.btn-cta-wa, .btn-cta-out {
+  display:inline-flex; align-items:center; gap:8px; padding: 12px 24px; min-height: 44px; border-radius: var(--radius-pill);
+  font-weight:700; font-size:.9rem; transition: transform var(--tr), box-shadow var(--tr), background var(--tr);
+}
+.btn-cta-wa { background: var(--green); color:#fff; box-shadow: 0 4px 16px rgba(0,146,70,.4); }
+.btn-cta-wa:hover { transform: translateY(-2px); }
+.btn-cta-out { background: rgba(255,255,255,.1); color:#fff; border: 1px solid rgba(255,255,255,.3); }
+.btn-cta-out:hover { background: rgba(255,255,255,.18); }
+
+/* Sits on the dark footer here, unlike materiale.html's light-background credit-box, so it
+   needs the footer's own light-on-dark muted tone instead of --fg-muted (built for light backgrounds). */
+.credit-box { max-width: 780px; margin: 30px auto 0; text-align:center; font-size: .82rem; color: rgba(255,255,255,.6); padding-top: 18px; border-top: 1px solid rgba(255,255,255,.15); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 600px) {
+  .conjugator { padding: 20px 18px 18px; }
+  .conjugator__controls { flex-direction: column; align-items: stretch; }
+  .quiz-card { padding: 20px 18px; }
+  /* Keep the working tool (tense tabs + conjugator) inside the first viewport:
+     a full-height hero pushed it below the fold on a 375x812 screen. */
+  .hero { padding: 28px 0 22px; }
+  .hero-flag { font-size: 2rem; margin-bottom: 6px; }
+  .hero h1 { margin-bottom: 6px; }
+  .hero p { margin: 0 auto 16px; }
+  .hero-badges { gap: 6px; }
+  .badge { padding: 4px 10px; font-size: .72rem; }
+  #coniugatore.section { padding-top: 24px; }
+  #coniugatore .section-desc { margin-bottom: 4px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── TOPBAR ── -->
+<div class="tricolor-stripe" aria-hidden="true"></div>
+<nav class="topbar">
+  <div class="page-wrap topbar-inner">
+    <div class="topbar-brand">Scuola San Vitale — Verbi italiani</div>
+    <a href="./" class="topbar-back" data-ui="back">← Torna al sito</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="page-wrap hero-inner">
+    <span class="hero-flag">🇮🇹</span>
+    <h1>Coniuga i verbi<br><span>in tempo reale</span></h1>
+    <p>Scegli un verbo e un tempo verbale: vedi subito la coniugazione completa, quando si usa e perché. Poi mettiti alla prova con esercizi gratuiti.</p>
+    <div class="hero-badges">
+      <span class="badge">🔤 17 verbi, 7 tempi</span>
+      <span class="badge">🎯 Livelli A1 → B1</span>
+      <span class="badge">✏️ Esercizi interattivi</span>
+      <span class="badge">🆓 Completamente gratuito</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── CONIUGATORE ── -->
+<section class="section" id="coniugatore">
+  <div class="page-wrap">
+    <h2 class="section-title">Scegli un verbo e un tempo</h2>
+    <p class="section-desc">Il coniugatore mostra subito la coniugazione completa e una breve spiegazione di quando si usa quel tempo verbale.</p>
+
+    <div class="tense-tabs" id="tenseTabs" role="group" aria-label="Scegli il tempo verbale">
+      <button type="button" class="tense-tab active" data-tense="presente" aria-pressed="true">Presente</button>
+      <button type="button" class="tense-tab" data-tense="passatoProssimo" aria-pressed="false">Passato prossimo</button>
+      <button type="button" class="tense-tab" data-tense="imperfetto" aria-pressed="false">Imperfetto</button>
+      <button type="button" class="tense-tab" data-tense="futuro" aria-pressed="false">Futuro</button>
+      <button type="button" class="tense-tab" data-tense="condizionale" aria-pressed="false">Condizionale</button>
+      <button type="button" class="tense-tab" data-tense="congiuntivo" aria-pressed="false">Congiuntivo</button>
+      <button type="button" class="tense-tab" data-tense="imperativo" aria-pressed="false">Imperativo</button>
+    </div>
+
+    <div class="conjugator">
+      <div class="conjugator__controls">
+        <div class="conjugator__field">
+          <label for="verbSelect">Verbo</label>
+          <select id="verbSelect" class="verb-select"></select>
+        </div>
+      </div>
+      <div class="conjugator__use" id="tenseUse"></div>
+      <table class="conj-table" id="conjTable" aria-live="polite"></table>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUIZ ── -->
+<section class="section" style="padding-top:0" id="esercizi">
+  <div class="page-wrap">
+    <h2 class="section-title">Mettiti alla prova: esercizi di coniugazione</h2>
+    <p class="section-desc">15 domande originali su cinque tempi verbali. Scegli la risposta giusta o scrivi la forma corretta del verbo tra parentesi.</p>
+
+    <div class="quiz-card" id="quizCard">
+      <div id="quizPlay">
+        <div class="quiz-meta">
+          <span>Domanda <strong id="qNum">1</strong> di <strong id="qTotal">15</strong></span>
+          <span class="quiz-score-live">✅ <span id="qScore">0</span> corrette</span>
+        </div>
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" id="qProgress"></div></div>
+        <div id="qContainer"></div>
+        <button type="button" class="quiz-next" id="qNext">Prossima domanda →</button>
+      </div>
+      <div id="quizResult" class="quiz-result" hidden>
+        <span class="quiz-result__emoji" id="qrEmoji">🎉</span>
+        <div class="quiz-result__score" id="qrScore">12/15</div>
+        <p class="quiz-result__msg" id="qrMsg"></p>
+        <button type="button" class="quiz-restart" id="qRestart">🔄 Riprova (ordine diverso)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FOOTER ── -->
+<section class="cta-footer">
+  <div class="page-wrap">
+    <h3>🏫 Vuoi imparare anche in classe?</h3>
+    <p>I corsi della Scuola San Vitale sono completamente gratuiti. Scrivici per sapere orari e livelli.</p>
+    <div class="cta-row">
+      <a href="https://wa.me/393462110985?text=Ciao%2C%20vorrei%20informazioni%20per%20iscrivermi%20al%20corso%20di%20italiano%20gratuito." target="_blank" rel="noopener" class="btn-cta-wa">💬 Prenota via WhatsApp</a>
+      <a href="test.html" class="btn-cta-out">🇮🇹 Fai il Test di Italiano</a>
+      <a href="./" class="btn-cta-out">← Torna al sito</a>
+    </div>
+    <div class="credit-box">Contenuti originali creati dalla Scuola San Vitale — Caritas Como, per la pratica libera e gratuita dell'italiano.</div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   CONJUGATION ENGINE — regular-pattern generators plus a
+   curated table of common irregular verbs. Original content:
+   the patterns are standard Italian grammar, not copied from
+   any textbook.
+═══════════════════════════════════════════════════════ */
+const PERSONS = ['io','tu','lui/lei','noi','voi','loro'];
+const IMPERATIVE_PERSONS = ['tu','Lei','noi','voi'];
+
+const ENDINGS = {
+  presente: {
+    are: ['o','i','a','iamo','ate','ano'],
+    ere: ['o','i','e','iamo','ete','ono'],
+    ire: ['o','i','e','iamo','ite','ono'],
+    ireIsc: ['isco','isci','isce','iamo','ite','iscono']
+  },
+  imperfetto: {
+    are: ['avo','avi','ava','avamo','avate','avano'],
+    ere: ['evo','evi','eva','evamo','evate','evano'],
+    ire: ['ivo','ivi','iva','ivamo','ivate','ivano'],
+    ireIsc: ['ivo','ivi','iva','ivamo','ivate','ivano']
+  },
+  futuro: { all: ['ò','ai','à','emo','ete','anno'] },
+  condizionale: { all: ['ei','esti','ebbe','emmo','este','ebbero'] },
+  congiuntivo: {
+    are: ['i','i','i','iamo','iate','ino'],
+    ere: ['a','a','a','iamo','iate','ano'],
+    ire: ['a','a','a','iamo','iate','ano'],
+    ireIsc: ['isca','isca','isca','iamo','iate','iscano']
+  },
+  imperativo: {
+    are: ['a','i','iamo','ate'],
+    ere: ['i','a','iamo','ete'],
+    ire: ['i','a','iamo','ite'],
+    ireIsc: ['isci','isca','iamo','ite']
+  }
+};
+
+function futureStem(infinitive, group){
+  const base = infinitive.slice(0, -1); // drop final "e"
+  return group === 'are' ? base.replace(/a$/, 'e') : base;
+}
+
+// A regular verb needs only its infinitive, class and auxiliary/participle for
+// passato prossimo — every other tense comes from the ENDINGS tables above.
+const REGULAR = {
+  parlare:  { group:'are', aux:'avere', pp:'parlato' },
+  vendere:  { group:'ere', aux:'avere', pp:'venduto' },
+  dormire:  { group:'ire', aux:'avere', pp:'dormito' },
+  finire:   { group:'ireIsc', aux:'avere', pp:'finito' }
+};
+
+function conjugateRegular(data, tense){
+  const group = data.group === 'ireIsc' ? 'ire' : data.group;
+  if (tense === 'futuro' || tense === 'condizionale'){
+    const stem = futureStem(Object.keys(REGULAR).find(k => REGULAR[k] === data) ? infinitiveOf(data) : '', group);
+    return ENDINGS[tense].all.map(e => stem + e);
+  }
+  const table = ENDINGS[tense][data.group] || ENDINGS[tense][group];
+  const stem = infinitiveOf(data).slice(0, -3);
+  return table.map(e => stem + e);
+}
+function infinitiveOf(data){
+  return Object.keys(REGULAR).find(k => REGULAR[k] === data) || Object.keys(IRREGULAR).find(k => IRREGULAR[k] === data);
+}
+
+// Hand-authored, verified conjugations for the verbs every A1-B1 course
+// treats as irregular. Imperativo has 4 forms (tu, Lei, noi, voi) — there is
+// no "io" imperative in Italian.
+const IRREGULAR = {
+  essere: { aux:'essere', pp:'stato',
+    presente:['sono','sei','è','siamo','siete','sono'],
+    imperfetto:['ero','eri','era','eravamo','eravate','erano'],
+    futuro:['sarò','sarai','sarà','saremo','sarete','saranno'],
+    condizionale:['sarei','saresti','sarebbe','saremmo','sareste','sarebbero'],
+    congiuntivo:['sia','sia','sia','siamo','siate','siano'],
+    imperativo:['sii','sia','siamo','siate'] },
+  avere: { aux:'avere', pp:'avuto',
+    presente:['ho','hai','ha','abbiamo','avete','hanno'],
+    imperfetto:['avevo','avevi','aveva','avevamo','avevate','avevano'],
+    futuro:['avrò','avrai','avrà','avremo','avrete','avranno'],
+    condizionale:['avrei','avresti','avrebbe','avremmo','avreste','avrebbero'],
+    congiuntivo:['abbia','abbia','abbia','abbiamo','abbiate','abbiano'],
+    imperativo:['abbi','abbia','abbiamo','abbiate'] },
+  andare: { aux:'essere', pp:'andato',
+    presente:['vado','vai','va','andiamo','andate','vanno'],
+    imperfetto:['andavo','andavi','andava','andavamo','andavate','andavano'],
+    futuro:['andrò','andrai','andrà','andremo','andrete','andranno'],
+    condizionale:['andrei','andresti','andrebbe','andremmo','andreste','andrebbero'],
+    congiuntivo:['vada','vada','vada','andiamo','andiate','vadano'],
+    imperativo:["va'",'vada','andiamo','andate'] },
+  fare: { aux:'avere', pp:'fatto',
+    presente:['faccio','fai','fa','facciamo','fate','fanno'],
+    imperfetto:['facevo','facevi','faceva','facevamo','facevate','facevano'],
+    futuro:['farò','farai','farà','faremo','farete','faranno'],
+    condizionale:['farei','faresti','farebbe','faremmo','fareste','farebbero'],
+    congiuntivo:['faccia','faccia','faccia','facciamo','facciate','facciano'],
+    imperativo:["fa'",'faccia','facciamo','fate'] },
+  potere: { aux:'avere', pp:'potuto',
+    presente:['posso','puoi','può','possiamo','potete','possono'],
+    imperfetto:['potevo','potevi','poteva','potevamo','potevate','potevano'],
+    futuro:['potrò','potrai','potrà','potremo','potrete','potranno'],
+    condizionale:['potrei','potresti','potrebbe','potremmo','potreste','potrebbero'],
+    congiuntivo:['possa','possa','possa','possiamo','possiate','possano'],
+    imperativo:['—','—','—','—'], imperativoNote:'quasi mai usato all’imperativo' },
+  volere: { aux:'avere', pp:'voluto',
+    presente:['voglio','vuoi','vuole','vogliamo','volete','vogliono'],
+    imperfetto:['volevo','volevi','voleva','volevamo','volevate','volevano'],
+    futuro:['vorrò','vorrai','vorrà','vorremo','vorrete','vorranno'],
+    condizionale:['vorrei','vorresti','vorrebbe','vorremmo','vorreste','vorrebbero'],
+    congiuntivo:['voglia','voglia','voglia','vogliamo','vogliate','vogliano'],
+    imperativo:['vogli','voglia','vogliamo','vogliate'] },
+  dovere: { aux:'avere', pp:'dovuto',
+    presente:['devo','devi','deve','dobbiamo','dovete','devono'],
+    imperfetto:['dovevo','dovevi','doveva','dovevamo','dovevate','dovevano'],
+    futuro:['dovrò','dovrai','dovrà','dovremo','dovrete','dovranno'],
+    condizionale:['dovrei','dovresti','dovrebbe','dovremmo','dovreste','dovrebbero'],
+    congiuntivo:['debba','debba','debba','dobbiamo','dobbiate','debbano'],
+    imperativo:['—','—','—','—'], imperativoNote:'quasi mai usato all’imperativo' },
+  venire: { aux:'essere', pp:'venuto',
+    presente:['vengo','vieni','viene','veniamo','venite','vengono'],
+    imperfetto:['venivo','venivi','veniva','venivamo','venivate','venivano'],
+    futuro:['verrò','verrai','verrà','verremo','verrete','verranno'],
+    condizionale:['verrei','verresti','verrebbe','verremmo','verreste','verrebbero'],
+    congiuntivo:['venga','venga','venga','veniamo','veniate','vengano'],
+    imperativo:['vieni','venga','veniamo','venite'] },
+  dire: { aux:'avere', pp:'detto',
+    presente:['dico','dici','dice','diciamo','dite','dicono'],
+    imperfetto:['dicevo','dicevi','diceva','dicevamo','dicevate','dicevano'],
+    futuro:['dirò','dirai','dirà','diremo','direte','diranno'],
+    condizionale:['direi','diresti','direbbe','diremmo','direste','direbbero'],
+    congiuntivo:['dica','dica','dica','diciamo','diciate','dicano'],
+    imperativo:["di'",'dica','diciamo','dite'] },
+  stare: { aux:'essere', pp:'stato',
+    presente:['sto','stai','sta','stiamo','state','stanno'],
+    imperfetto:['stavo','stavi','stava','stavamo','stavate','stavano'],
+    futuro:['starò','starai','starà','staremo','starete','staranno'],
+    condizionale:['starei','staresti','starebbe','staremmo','stareste','starebbero'],
+    congiuntivo:['stia','stia','stia','stiamo','stiate','stiano'],
+    imperativo:["sta'",'stia','stiamo','state'] },
+  dare: { aux:'avere', pp:'dato',
+    presente:['do','dai','dà','diamo','date','danno'],
+    imperfetto:['davo','davi','dava','davamo','davate','davano'],
+    futuro:['darò','darai','darà','daremo','darete','daranno'],
+    condizionale:['darei','daresti','darebbe','daremmo','dareste','darebbero'],
+    congiuntivo:['dia','dia','dia','diamo','diate','diano'],
+    imperativo:["da'",'dia','diamo','date'] },
+  sapere: { aux:'avere', pp:'saputo',
+    presente:['so','sai','sa','sappiamo','sapete','sanno'],
+    imperfetto:['sapevo','sapevi','sapeva','sapevamo','sapevate','sapevano'],
+    futuro:['saprò','saprai','saprà','sapremo','saprete','sapranno'],
+    condizionale:['saprei','sapresti','saprebbe','sapremmo','sapreste','saprebbero'],
+    congiuntivo:['sappia','sappia','sappia','sappiamo','sappiate','sappiano'],
+    imperativo:['sappi','sappia','sappiamo','sappiate'] },
+  uscire: { aux:'essere', pp:'uscito',
+    presente:['esco','esci','esce','usciamo','uscite','escono'],
+    imperfetto:['uscivo','uscivi','usciva','uscivamo','uscivate','uscivano'],
+    futuro:['uscirò','uscirai','uscirà','usciremo','uscirete','usciranno'],
+    condizionale:['uscirei','usciresti','uscirebbe','usciremmo','uscireste','uscirebbero'],
+    congiuntivo:['esca','esca','esca','usciamo','usciate','escano'],
+    imperativo:['esci','esca','usciamo','uscite'] },
+  bere: { aux:'avere', pp:'bevuto',
+    presente:['bevo','bevi','beve','beviamo','bevete','bevono'],
+    imperfetto:['bevevo','bevevi','beveva','bevevamo','bevevate','bevevano'],
+    futuro:['berrò','berrai','berrà','berremo','berrete','berranno'],
+    condizionale:['berrei','berresti','berrebbe','berremmo','berreste','berrebbero'],
+    congiuntivo:['beva','beva','beva','beviamo','beviate','bevano'],
+    imperativo:['bevi','beva','beviamo','bevete'] },
+  rimanere: { aux:'essere', pp:'rimasto',
+    presente:['rimango','rimani','rimane','rimaniamo','rimanete','rimangono'],
+    imperfetto:['rimanevo','rimanevi','rimaneva','rimanevamo','rimanevate','rimanevano'],
+    futuro:['rimarrò','rimarrai','rimarrà','rimarremo','rimarrete','rimarranno'],
+    condizionale:['rimarrei','rimarresti','rimarrebbe','rimarremmo','rimarreste','rimarrebbero'],
+    congiuntivo:['rimanga','rimanga','rimanga','rimaniamo','rimaniate','rimangano'],
+    imperativo:['rimani','rimanga','rimaniamo','rimanete'] }
+};
+
+const VERBS = Object.assign({}, REGULAR, IRREGULAR);
+const VERB_LIST = Object.keys(VERBS);
+
+function conjugate(verb, tense){
+  const data = VERBS[verb];
+  if (data[tense]) return data[tense];
+  return conjugateRegular(data, tense);
+}
+
+const TENSE_USE = {
+  presente: 'Azioni abituali, verità generali e, nel parlato, anche piani immediati ("Domani <strong>parto</strong> per Como").',
+  passatoProssimo: 'Il passato di tutti i giorni per azioni concluse. Si forma con <strong>avere</strong> o <strong>essere</strong> + participio passato.',
+  imperfetto: 'Descrizioni, abitudini passate e azioni senza un confine netto nel tempo: "Da bambino <strong>giocavo</strong> sempre fuori".',
+  futuro: 'Piani e previsioni, ma anche una supposizione sul presente: "Non risponde, <strong>sarà</strong> impegnato".',
+  condizionale: 'Richieste gentili, desideri e ipotesi: "<strong>Vorrei</strong> un caffè", "<strong>Potresti</strong> ripetere?".',
+  congiuntivo: 'Opinioni, dubbi e desideri, di solito dopo "che": "Penso che <strong>sia</strong> tardi", "Spero che tu <strong>venga</strong>".',
+  imperativo: 'Ordini, istruzioni e inviti diretti: "<strong>Vieni</strong> qui!", "<strong>Aspetti</strong> un attimo, signora".'
+};
+
+function renderTable(verb, tense){
+  const table = document.getElementById('conjTable');
+  table.className = 'conj-table' + (tense === 'imperativo' ? ' conj-table--imperative' : '');
+  const data = VERBS[verb];
+  let rows;
+  if (tense === 'passatoProssimo'){
+    const auxForms = conjugate(data.aux, 'presente');
+    // With "essere", the participle agrees with the subject: singular io/tu/lui-lei show
+    // "-o/a" (andato/a), plural noi/voi/loro show "-i/e" (andati/e) — not the same ending for all six.
+    const stem = data.pp.slice(0, -1);
+    rows = PERSONS.map((p, i) => {
+      if (data.aux !== 'essere') return [p, auxForms[i] + ' ' + data.pp];
+      const ending = i < 3 ? 'o/a' : 'i/e';
+      return [p, auxForms[i] + ' ' + stem + ending];
+    });
+  } else if (tense === 'imperativo'){
+    const forms = conjugate(verb, 'imperativo');
+    rows = IMPERATIVE_PERSONS.map((p, i) => [p, forms[i]]);
+  } else {
+    const forms = conjugate(verb, tense);
+    rows = PERSONS.map((p, i) => [p, forms[i]]);
+  }
+  table.innerHTML = '<thead><tr><th scope="col">Persona</th><th scope="col">Forma</th></tr></thead><tbody>'
+    + rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') + '</tbody>';
+  const useBox = document.getElementById('tenseUse');
+  let note = TENSE_USE[tense];
+  if (tense === 'imperativo' && data.imperativoNote) note += ' Con "' + verb + '": ' + data.imperativoNote + '.';
+  useBox.innerHTML = note;
+}
+
+let currentTense = 'presente';
+const verbSelect = document.getElementById('verbSelect');
+verbSelect.innerHTML = VERB_LIST.map(v => `<option value="${v}">${v}</option>`).join('');
+verbSelect.value = 'parlare';
+
+function refreshConjugator(){ renderTable(verbSelect.value, currentTense); }
+verbSelect.addEventListener('change', refreshConjugator);
+document.querySelectorAll('.tense-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tense-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed','false'); });
+    tab.classList.add('active'); tab.setAttribute('aria-pressed','true');
+    currentTense = tab.dataset.tense;
+    refreshConjugator();
+  });
+});
+refreshConjugator();
+
+/* ═══════════════════════════════════════════════════════
+   QUIZ — 15 original sentences written for this page.
+═══════════════════════════════════════════════════════ */
+const QUIZ = [
+  { type:'scelta', sentence:'Ogni mattina io ___ un caffè prima di uscire.', verb:'(bere)', options:['bevo','bevi','beve','bevono'], correct:0, expl:'Presente di "bere", prima persona singolare: io bevo.' },
+  { type:'scrittura', sentence:'Noi ___ (parlare) italiano a scuola ogni giorno.', correct:'parliamo', expl:'Presente regolare di "parlare": noi parliamo.' },
+  { type:'scelta', sentence:'Tu ___ sempre la verità, lo apprezzo molto.', verb:'(dire)', options:['dici','dice','dite','dicono'], correct:0, expl:'Presente irregolare di "dire": tu dici.' },
+  { type:'scrittura', sentence:'Loro ___ (volere) imparare bene l’italiano.', correct:'vogliono', expl:'Presente irregolare di "volere": loro vogliono.' },
+  { type:'scelta', sentence:'Ieri Maria ___ a Como per il corso di italiano.', verb:'(arrivare)', options:['è arrivata','ha arrivato','arrivava','arriva'], correct:0, expl:'Passato prossimo: "arrivare" vuole l’ausiliare essere, con accordo al femminile.' },
+  { type:'scrittura', sentence:'Noi ___ (fare) i compiti ieri sera.', correct:'abbiamo fatto', expl:'Passato prossimo di "fare": participio irregolare "fatto", ausiliare avere.' },
+  { type:'scelta', sentence:'I miei amici ___ al cinema sabato scorso.', verb:'(andare)', options:['sono andati','hanno andato','andavano','vanno'], correct:0, expl:'"Andare" vuole essere al passato prossimo: sono andati.' },
+  { type:'scrittura', sentence:'Tu ___ (prendere) l’autobus stamattina?', correct:'hai preso', expl:'Passato prossimo di "prendere": ausiliare avere, participio "preso".' },
+  { type:'scelta', sentence:'Da bambina, io ___ sempre con mia sorella.', verb:'(giocare)', options:['giocavo','ho giocato','gioco','giocherò'], correct:0, expl:'Imperfetto: azione abituale nel passato, io giocavo.' },
+  { type:'scrittura', sentence:'Mentre voi ___ (dormire), io studiavo l’italiano.', correct:'dormivate', expl:'Imperfetto regolare di "dormire": voi dormivate.' },
+  { type:'scelta', sentence:'Quando ero piccolo, mio padre ___ sempre tardi dal lavoro.', verb:'(tornare)', options:['tornava','è tornato','torna','tornerà'], correct:0, expl:'Imperfetto: abitudine ripetuta nel passato, lui tornava.' },
+  { type:'scrittura', sentence:'Domani noi ___ (andare) in segreteria per iscriverci.', correct:'andremo', expl:'Futuro semplice irregolare di "andare": noi andremo.' },
+  { type:'scelta', sentence:'La prossima settimana io ___ un nuovo livello di italiano.', verb:'(iniziare)', options:['inizierò','inizio','iniziavo','ho iniziato'], correct:0, expl:'Futuro semplice regolare: io inizierò.' },
+  { type:'scrittura', sentence:'___ (potere) Lei aiutarmi con questo modulo? (forma di cortesia)', correct:'potrebbe', expl:'Condizionale presente, forma di cortesia: Lei potrebbe.' },
+  { type:'scelta', sentence:'Vorrei un’informazione, per favore: ___ ripetere più lentamente?', verb:'(potere, tu)', options:['potresti','puoi','potevi','potrai'], correct:0, expl:'Condizionale presente per una richiesta gentile: tu potresti.' }
+];
+
+let qState = { order: [], index: 0, correct: 0, answered: false };
+
+function shuffle(arr){
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function normalize(s){
+  return (s || '').toLowerCase().trim().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ');
+}
+
+function startQuiz(){
+  qState = { order: shuffle(QUIZ.map((_, i) => i)), index: 0, correct: 0, answered: false };
+  document.getElementById('qTotal').textContent = QUIZ.length;
+  document.getElementById('quizResult').hidden = true;
+  document.getElementById('quizPlay').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  qState.answered = false;
+  const q = QUIZ[qState.order[qState.index]];
+  document.getElementById('qNum').textContent = qState.index + 1;
+  document.getElementById('qProgress').style.width = ((qState.index / QUIZ.length) * 100) + '%';
+  document.getElementById('qNext').classList.remove('show');
+
+  const container = document.getElementById('qContainer');
+  container.innerHTML = '';
+
+  const sentence = document.createElement('div');
+  sentence.className = 'quiz-sentence';
+  sentence.textContent = q.sentence;
+  if (q.verb){
+    const hint = document.createElement('span');
+    hint.className = 'hint';
+    hint.textContent = 'Verbo: ' + q.verb.replace(/[()]/g, '');
+    sentence.appendChild(hint);
+  }
+  container.appendChild(sentence);
+
+  if (q.type === 'scelta'){
+    // The data always lists the correct option first; shuffle at render time so
+    // the right answer isn't predictably in the same slot every question.
+    const order = shuffle(q.options.map((_, i) => i));
+    const shuffledCorrect = order.indexOf(q.correct);
+    const wrap = document.createElement('div');
+    wrap.className = 'quiz-options';
+    order.forEach((origIdx, slot) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'quiz-opt'; btn.textContent = q.options[origIdx];
+      btn.addEventListener('click', () => answerScelta(btn, slot, shuffledCorrect, q));
+      wrap.appendChild(btn);
+    });
+    container.appendChild(wrap);
+  } else {
+    const row = document.createElement('div');
+    row.className = 'quiz-input-row';
+    const input = document.createElement('input');
+    input.className = 'quiz-input'; input.type = 'text'; input.placeholder = 'Scrivi la forma corretta…';
+    input.autocomplete = 'off'; input.autocapitalize = 'off'; input.spellcheck = false;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'quiz-check'; btn.textContent = 'Controlla ✓';
+    btn.addEventListener('click', () => answerScrittura(input, q));
+    input.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); answerScrittura(input, q); } });
+    row.appendChild(input); row.appendChild(btn);
+    container.appendChild(row);
+  }
+
+  const feedback = document.createElement('div');
+  feedback.className = 'quiz-feedback'; feedback.id = 'qFeedback';
+  container.appendChild(feedback);
+}
+
+function showFeedback(isCorrect, correctText, expl){
+  const fb = document.getElementById('qFeedback');
+  fb.className = 'quiz-feedback show ' + (isCorrect ? 'correct-fb' : 'wrong-fb');
+  fb.innerHTML = `<span class="quiz-feedback-icon">${isCorrect ? '🎉' : '❌'}</span>
+    <div><strong>${isCorrect ? 'Corretto!' : 'Risposta corretta: ' + correctText}</strong><span>${expl}</span></div>`;
+  if (isCorrect) qState.correct++;
+  document.getElementById('qScore').textContent = qState.correct;
+  document.getElementById('qNext').classList.add('show');
+}
+
+function answerScelta(btn, chosenSlot, correctSlot, q){
+  if (qState.answered) return;
+  qState.answered = true;
+  document.querySelectorAll('.quiz-opt').forEach((b, i) => {
+    b.disabled = true;
+    if (i === correctSlot) b.classList.add('correct');
+    else if (i === chosenSlot) b.classList.add('wrong');
+  });
+  showFeedback(chosenSlot === correctSlot, q.options[q.correct], q.expl);
+}
+function answerScrittura(input, q){
+  if (qState.answered) return;
+  if (!input.value.trim()){ input.placeholder = 'Scrivi una risposta prima di controllare'; input.focus(); return; }
+  qState.answered = true;
+  const isCorrect = normalize(input.value) === normalize(q.correct);
+  input.disabled = true;
+  input.classList.add(isCorrect ? 'correct' : 'wrong');
+  showFeedback(isCorrect, q.correct, q.expl);
+}
+
+document.getElementById('qNext').addEventListener('click', () => {
+  qState.index++;
+  if (qState.index >= QUIZ.length){
+    showResult();
+  } else {
+    renderQuestion();
+  }
+});
+
+function showResult(){
+  document.getElementById('quizPlay').style.display = 'none';
+  const result = document.getElementById('quizResult');
+  result.hidden = false;
+  const pct = Math.round((qState.correct / QUIZ.length) * 100);
+  let emoji, msg;
+  if (pct >= 90){ emoji = '🏆'; msg = 'Eccellente! Conosci davvero bene i verbi italiani.'; }
+  else if (pct >= 70){ emoji = '🎉'; msg = 'Ottimo lavoro! Continua a esercitarti con il coniugatore qui sopra.'; }
+  else if (pct >= 50){ emoji = '👍'; msg = 'Buon inizio. Rivedi i tempi verbali con cui hai avuto più difficoltà.'; }
+  else { emoji = '💪'; msg = 'Va bene sbagliare: usa il coniugatore per rivedere ogni tempo, poi riprova.'; }
+  document.getElementById('qrEmoji').textContent = emoji;
+  document.getElementById('qrScore').textContent = qState.correct + '/' + QUIZ.length;
+  document.getElementById('qrMsg').textContent = msg;
+}
+document.getElementById('qRestart').addEventListener('click', startQuiz);
+startQuiz();
+
+/* ═══════════════════════════════════════════════════════
+   CHROME TRANSLATION — same array convention as materiale.html,
+   reading the ssv_lang preference set on the home page.
+═══════════════════════════════════════════════════════ */
+const labels = {"it":["← Torna al sito"],"es":["← Volver al sitio"],"ar":["← العودة إلى الموقع"],"ro":["← Înapoi la site"],"sq":["← Kthehu te faqja"],"zh":["← 返回首页"],"tl":["← Bumalik sa site"],"uk":["← Повернутися на сайт"],"fr":["← Retour au site"],"en":["← Back to the site"]};
+const labelKeys = ['back'];
+let preferredLanguage = 'it';
+try {
+  const saved = localStorage.getItem('ssv_lang');
+  if (Object.hasOwn(labels, saved)) preferredLanguage = saved;
+} catch {}
+const ui = Object.fromEntries(labelKeys.map((key, index) => [key, labels[preferredLanguage][index]]));
+document.querySelectorAll('[data-ui]').forEach(element => {
+  element.textContent = ui[element.dataset.ui];
+  element.lang = preferredLanguage;
+  if (preferredLanguage === 'ar') element.dir = 'rtl';
+  if (element.dataset.ui === 'back') element.href = preferredLanguage === 'it' ? '/' : '/' + preferredLanguage + '/';
+});
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
