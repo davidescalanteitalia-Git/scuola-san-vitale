@@ -256,6 +256,21 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 420px) {
   .ep-grid { grid-template-columns: 1fr; }
 }
+
+/* ── LANGUAGE SWITCHER (same languages/preference as index.html, test.html and verbi.html) ──── */
+.lang-switcher { position: fixed; top: 50%; right: 0; transform: translateY(-50%); z-index: 150; display: flex; flex-direction: column; gap: 2px; }
+.lang-switcher button {
+  background: var(--green-dark); color: #fff;
+  font-size: 10px; font-weight: 700; font-family: inherit;
+  padding: 6px 8px; width: 36px; text-align: center; letter-spacing: .02em;
+  opacity: .70; border: none; cursor: pointer;
+  transition: opacity .2s, background .2s;
+}
+.lang-switcher button.active, .lang-switcher button:hover { opacity: 1; background: var(--italian-red); }
+@media (max-width: 640px) {
+  .lang-switcher { position: static; transform: none; flex-direction: row; background: var(--green-dark); }
+  .lang-switcher button { flex: 1; width: auto; min-height: 44px; padding: 6px 0; font-size: 11px; opacity: .85; }
+}
 </style>
 </head>
 <body>
@@ -269,17 +284,31 @@ a { color: inherit; text-decoration: none; }
   </div>
 </nav>
 
+<!-- LANG SIDEBAR (same languages/choice as index.html, test.html and verbi.html; shares ssv_lang) -->
+<div class="lang-switcher" id="langSwitcher">
+  <button onclick="setLang('it')" class="active">IT</button>
+  <button onclick="setLang('es')">ES</button>
+  <button onclick="setLang('ar')">AR</button>
+  <button onclick="setLang('ro')">RO</button>
+  <button onclick="setLang('sq')">SQ</button>
+  <button onclick="setLang('zh')">ZH</button>
+  <button onclick="setLang('tl')">TL</button>
+  <button onclick="setLang('uk')">UK</button>
+  <button onclick="setLang('fr')">FR</button>
+  <button onclick="setLang('en')">EN</button>
+</div>
+
 <!-- ── HERO ── -->
 <header class="hero">
   <div class="page-wrap hero-inner">
     <span class="hero-flag">🇮🇹</span>
-    <h1>Materiale gratuito per<br><span>imparare l'italiano</span></h1>
-    <p>Video-lezioni ed esercizi interattivi pensati per chi studia l'italiano a casa, tra una lezione e l'altra con la Scuola San Vitale.</p>
+    <h1><span data-ui="hero_l1">Materiale gratuito per</span><br><span data-ui="hero_l2">imparare l'italiano</span></h1>
+    <p data-ui="hero_sub">Video-lezioni ed esercizi interattivi pensati per chi studia l'italiano a casa, tra una lezione e l'altra con la Scuola San Vitale.</p>
     <div class="hero-badges">
-      <span class="badge">🎬 10 video-lezioni</span>
-      <span class="badge">📝 Esercizi interattivi</span>
-      <span class="badge">🆓 Completamente gratuito</span>
-      <span class="badge">🎯 Livelli A1 → B1</span>
+      <span class="badge" data-ui="badge_videos">🎬 10 video-lezioni</span>
+      <span class="badge" data-ui="badge_exercises">📝 Esercizi interattivi</span>
+      <span class="badge" data-ui="badge_free">🆓 Completamente gratuito</span>
+      <span class="badge" data-ui="badge_levels">🎯 Livelli A1 → B1</span>
     </div>
   </div>
 </header>
@@ -288,18 +317,18 @@ a { color: inherit; text-decoration: none; }
 <!-- ── ABOUT ── -->
 <section class="section">
   <div class="page-wrap">
-    <div class="section-label">Come funziona</div>
-    <h2 class="section-title">Dieci episodi, un percorso completo</h2>
-    <p class="section-desc">Ogni episodio segue la storia di alcuni studenti stranieri in Italia: dai primi saluti fino a raccontare progetti futuri. Scegli un episodio qui sotto per guardarlo e fare gli esercizi collegati.</p>
+    <div class="section-label" data-ui="sec_label">Come funziona</div>
+    <h2 class="section-title" data-ui="sec_title">Dieci episodi, un percorso completo</h2>
+    <p class="section-desc" data-ui="sec_desc">Ogni episodio segue la storia di alcuni studenti stranieri in Italia: dai primi saluti fino a raccontare progetti futuri. Scegli un episodio qui sotto per guardarlo e fare gli esercizi collegati.</p>
 
     <div class="about-card">
-      <h3>📚 Cosa troverai in ogni episodio</h3>
-      <p>Ogni video-lezione è accompagnata da esercizi interattivi pensati per fissare il vocabolario e la grammatica della situazione raccontata.</p>
+      <h3 data-ui="about_title">📚 Cosa troverai in ogni episodio</h3>
+      <p data-ui="about_desc">Ogni video-lezione è accompagnata da esercizi interattivi pensati per fissare il vocabolario e la grammatica della situazione raccontata.</p>
       <ul class="about-list">
-        <li>Video con sottotitoli e dialoghi reali</li>
-        <li>Esercizi di vocabolario e comprensione</li>
-        <li>Progressione naturale dal livello A1 al B1</li>
-        <li>Puoi guardarli quante volte vuoi, gratis</li>
+        <li data-ui="about_li1">Video con sottotitoli e dialoghi reali</li>
+        <li data-ui="about_li2">Esercizi di vocabolario e comprensione</li>
+        <li data-ui="about_li3">Progressione naturale dal livello A1 al B1</li>
+        <li data-ui="about_li4">Puoi guardarli quante volte vuoi, gratis</li>
       </ul>
     </div>
   </div>
@@ -420,12 +449,12 @@ a { color: inherit; text-decoration: none; }
 <!-- ── CTA FOOTER ── -->
 <section class="cta-footer">
   <div class="page-wrap">
-    <h3>Vuoi seguire anche le lezioni in presenza?</h3>
-    <p>I nostri corsi gratuiti di italiano sono aperti a tutte e tutti. Scrivici per iscriverti.</p>
+    <h3 data-ui="footer_title">Vuoi seguire anche le lezioni in presenza?</h3>
+    <p data-ui="footer_desc">I nostri corsi gratuiti di italiano sono aperti a tutte e tutti. Scrivici per iscriverti.</p>
     <div class="cta-row">
-      <a href="https://wa.me/393462110985?text=Ciao%2C%20vorrei%20informazioni%20per%20iscrivermi%20al%20corso%20di%20italiano%20gratuito." target="_blank" rel="noopener" class="btn-cta-wa">💬 Prenota via WhatsApp</a>
-      <a href="test.html" class="btn-cta-out">🇮🇹 Fai il Test di Italiano</a>
-      <a href="./" class="btn-cta-out">← Torna al sito</a>
+      <a href="https://wa.me/393462110985?text=Ciao%2C%20vorrei%20informazioni%20per%20iscrivermi%20al%20corso%20di%20italiano%20gratuito." target="_blank" rel="noopener" class="btn-cta-wa" data-ui="footer_wa">💬 Prenota via WhatsApp</a>
+      <a href="test.html" class="btn-cta-out" data-ui="footer_test">🇮🇹 Fai il Test di Italiano</a>
+      <a href="./" class="btn-cta-out" data-ui="footer_back">← Torna al sito</a>
     </div>
   </div>
 </section>
@@ -433,25 +462,116 @@ a { color: inherit; text-decoration: none; }
 </main>
 
 <script>
-const labels = {"it":["Tutti i livelli","Stai guardando:","Episodio precedente","Episodio successivo","Apri la lezione","Torna al sito","Guarda la lezione e prova gli esercizi.","Visti: {n} di {total}"],"es":["Todos los niveles","Est\u00e1s viendo:","Episodio anterior","Episodio siguiente","Abrir la lecci\u00f3n","Volver a la web","Mira la lecci\u00f3n y prueba los ejercicios.","Vistos: {n} de {total}"],"ar":["\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u0633\u062a\u0648\u064a\u0627\u062a","\u062a\u0634\u0627\u0647\u062f \u0627\u0644\u0622\u0646:","\u0627\u0644\u062d\u0644\u0642\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629","\u0627\u0644\u062d\u0644\u0642\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629","\u0627\u0641\u062a\u062d \u0627\u0644\u062f\u0631\u0633","\u0627\u0644\u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639","\u0634\u0627\u0647\u062f \u0627\u0644\u062f\u0631\u0633 \u062b\u0645 \u062c\u0631\u0651\u0628 \u0627\u0644\u062a\u0645\u0627\u0631\u064a\u0646.","\u062a\u0645\u062a \u0645\u0634\u0627\u0647\u062f\u0629 {n} \u0645\u0646 {total}"],"ro":["Toate nivelurile","Urm\u0103re\u0219ti acum:","Episodul anterior","Episodul urm\u0103tor","Deschide lec\u021bia","\u00cenapoi la site","Urm\u0103re\u0219te lec\u021bia \u0219i \u00eencearc\u0103 exerci\u021biile.","Vizionate: {n} din {total}"],"sq":["T\u00eb gjitha nivelet","Po shikon:","Episodi i m\u00ebparsh\u00ebm","Episodi tjet\u00ebr","Hap m\u00ebsimin","Kthehu te faqja","Shiko m\u00ebsimin dhe provo ushtrimet.","Par\u00eb: {n} nga {total}"],"zh":["\u6240\u6709\u7ea7\u522b","\u6b63\u5728\u89c2\u770b\uff1a","\u4e0a\u4e00\u96c6","\u4e0b\u4e00\u96c6","\u6253\u5f00\u8bfe\u7a0b","\u8fd4\u56de\u7f51\u7ad9","\u89c2\u770b\u8bfe\u7a0b\u5e76\u5c1d\u8bd5\u7ec3\u4e60\u3002","\u5df2\u89c2\u770b {n} / {total} \u96c6"],"tl":["Lahat ng antas","Pinapanood:","Nakaraang episode","Susunod na episode","Buksan ang aralin","Bumalik sa website","Panoorin ang aralin at subukan ang mga pagsasanay.","Napanood: {n} sa {total}"],"uk":["\u0423\u0441\u0456 \u0440\u0456\u0432\u043d\u0456","\u0412\u0438 \u0434\u0438\u0432\u0438\u0442\u0435\u0441\u044f:","\u041f\u043e\u043f\u0435\u0440\u0435\u0434\u043d\u0456\u0439 \u0435\u043f\u0456\u0437\u043e\u0434","\u041d\u0430\u0441\u0442\u0443\u043f\u043d\u0438\u0439 \u0435\u043f\u0456\u0437\u043e\u0434","\u0412\u0456\u0434\u043a\u0440\u0438\u0442\u0438 \u0443\u0440\u043e\u043a","\u041f\u043e\u0432\u0435\u0440\u043d\u0443\u0442\u0438\u0441\u044f \u043d\u0430 \u0441\u0430\u0439\u0442","\u041f\u0435\u0440\u0435\u0433\u043b\u044f\u043d\u044c\u0442\u0435 \u0443\u0440\u043e\u043a \u0456 \u0432\u0438\u043a\u043e\u043d\u0430\u0439\u0442\u0435 \u0432\u043f\u0440\u0430\u0432\u0438.","\u041f\u0435\u0440\u0435\u0433\u043b\u044f\u043d\u0443\u0442\u043e: {n} \u0456\u0437 {total}"],"fr":["Tous les niveaux","Vous regardez :","\u00c9pisode pr\u00e9c\u00e9dent","\u00c9pisode suivant","Ouvrir la le\u00e7on","Retour au site","Regardez la le\u00e7on et essayez les exercices.","Vus : {n} sur {total}"],"en":["All levels","Now watching:","Previous episode","Next episode","Open the lesson","Back to the website","Watch the lesson and try the exercises.","Watched: {n} of {total}"]};
-const labelKeys = ['filter', 'watching', 'prev', 'next', 'open', 'back', 'guide', 'progress'];
-let preferredLanguage = 'it';
-try {
-  const saved = localStorage.getItem('ssv_lang');
-  if (Object.hasOwn(labels, saved)) preferredLanguage = saved;
-} catch {}
-const ui = Object.fromEntries(labelKeys.map((key, index) => [key, labels[preferredLanguage][index]]));
-document.querySelectorAll('[data-ui]').forEach(element => {
-  element.textContent = ui[element.dataset.ui];
-  element.lang = preferredLanguage;
-  if (preferredLanguage === 'ar') element.dir = 'rtl';
-  if (element.dataset.ui === 'back') {
-    element.href = preferredLanguage === 'it' ? '/' : '/' + preferredLanguage + '/';
-  }
-});
-document.getElementById('prevEp').setAttribute('aria-label', ui.prev);
-document.getElementById('nextEp').setAttribute('aria-label', ui.next);
-document.getElementById('progressLabel').lang = preferredLanguage;
+const ML = {
+  it:{filter:"Tutti i livelli",watching:"Stai guardando:",prev:"Episodio precedente",next:"Episodio successivo",open:"Apri la lezione",back:"Torna al sito",guide:"Guarda la lezione e prova gli esercizi.",progress:"Visti: {n} di {total}",episode_word:"Episodio",
+    hero_l1:"Materiale gratuito per",hero_l2:"imparare l'italiano",hero_sub:"Video-lezioni ed esercizi interattivi pensati per chi studia l'italiano a casa, tra una lezione e l'altra con la Scuola San Vitale.",
+    badge_videos:"\ud83c\udfac 10 video-lezioni",badge_exercises:"\ud83d\udcdd Esercizi interattivi",badge_free:"\ud83c\udd93 Completamente gratuito",badge_levels:"\ud83c\udfaf Livelli A1 \u2192 B1",
+    sec_label:"Come funziona",sec_title:"Dieci episodi, un percorso completo",sec_desc:"Ogni episodio segue la storia di alcuni studenti stranieri in Italia: dai primi saluti fino a raccontare progetti futuri. Scegli un episodio qui sotto per guardarlo e fare gli esercizi collegati.",
+    about_title:"\ud83d\udcda Cosa troverai in ogni episodio",about_desc:"Ogni video-lezione \u00e8 accompagnata da esercizi interattivi pensati per fissare il vocabolario e la grammatica della situazione raccontata.",
+    about_li1:"Video con sottotitoli e dialoghi reali",about_li2:"Esercizi di vocabolario e comprensione",about_li3:"Progressione naturale dal livello A1 al B1",about_li4:"Puoi guardarli quante volte vuoi, gratis",
+    footer_title:"Vuoi seguire anche le lezioni in presenza?",footer_desc:"I nostri corsi gratuiti di italiano sono aperti a tutte e tutti. Scrivici per iscriverti.",
+    footer_wa:"\ud83d\udcac Prenota via WhatsApp",footer_test:"\ud83c\uddee\ud83c\uddf9 Fai il Test di Italiano",footer_back:"\u2190 Torna al sito"},
+  es:{filter:"Todos los niveles",watching:"Est\u00e1s viendo:",prev:"Episodio anterior",next:"Episodio siguiente",open:"Abrir la lecci\u00f3n",back:"Volver a la web",guide:"Mira la lecci\u00f3n y prueba los ejercicios.",progress:"Vistos: {n} de {total}",episode_word:"Episodio",
+    hero_l1:"Material gratuito para",hero_l2:"aprender italiano",hero_sub:"Video-lecciones y ejercicios interactivos pensados para quienes estudian italiano en casa, entre una clase y otra con la Scuola San Vitale.",
+    badge_videos:"\ud83c\udfac 10 video-lecciones",badge_exercises:"\ud83d\udcdd Ejercicios interactivos",badge_free:"\ud83c\udd93 Completamente gratis",badge_levels:"\ud83c\udfaf Niveles A1 \u2192 B1",
+    sec_label:"C\u00f3mo funciona",sec_title:"Diez episodios, un recorrido completo",sec_desc:"Cada episodio sigue la historia de algunos estudiantes extranjeros en Italia: desde los primeros saludos hasta contar planes futuros. Elige un episodio aqu\u00ed abajo para verlo y hacer los ejercicios relacionados.",
+    about_title:"\ud83d\udcda Qu\u00e9 encontrar\u00e1s en cada episodio",about_desc:"Cada video-lecci\u00f3n va acompa\u00f1ada de ejercicios interactivos pensados para fijar el vocabulario y la gram\u00e1tica de la situaci\u00f3n contada.",
+    about_li1:"V\u00eddeos con subt\u00edtulos y di\u00e1logos reales",about_li2:"Ejercicios de vocabulario y comprensi\u00f3n",about_li3:"Progresi\u00f3n natural del nivel A1 al B1",about_li4:"Puedes verlos las veces que quieras, gratis",
+    footer_title:"\u00bfQuieres seguir tambi\u00e9n las clases presenciales?",footer_desc:"Nuestros cursos gratuitos de italiano est\u00e1n abiertos a todas y todos. Escr\u00edbenos para inscribirte.",
+    footer_wa:"\ud83d\udcac Reserva por WhatsApp",footer_test:"\ud83c\uddee\ud83c\uddf9 Haz el Test de Italiano",footer_back:"\u2190 Volver al sitio"},
+  ar:{filter:"\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u0633\u062a\u0648\u064a\u0627\u062a",watching:"\u062a\u0634\u0627\u0647\u062f \u0627\u0644\u0622\u0646:",prev:"\u0627\u0644\u062d\u0644\u0642\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629",next:"\u0627\u0644\u062d\u0644\u0642\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629",open:"\u0627\u0641\u062a\u062d \u0627\u0644\u062f\u0631\u0633",back:"\u0627\u0644\u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639",guide:"\u0634\u0627\u0647\u062f \u0627\u0644\u062f\u0631\u0633 \u062b\u0645 \u062c\u0631\u0651\u0628 \u0627\u0644\u062a\u0645\u0627\u0631\u064a\u0646.",progress:"\u062a\u0645\u062a \u0645\u0634\u0627\u0647\u062f\u0629 {n} \u0645\u0646 {total}",episode_word:"\u0627\u0644\u062d\u0644\u0642\u0629",
+    hero_l1:"\u0645\u0648\u0627\u062f \u0645\u062c\u0627\u0646\u064a\u0629",hero_l2:"\u0644\u062a\u0639\u0644\u0645 \u0627\u0644\u0625\u064a\u0637\u0627\u0644\u064a\u0629",hero_sub:"\u062f\u0631\u0648\u0633 \u0641\u064a\u062f\u064a\u0648 \u0648\u062a\u0645\u0627\u0631\u064a\u0646 \u062a\u0641\u0627\u0639\u0644\u064a\u0629 \u0645\u0635\u0645\u0645\u0629 \u0644\u0645\u0646 \u064a\u062f\u0631\u0633 \u0627\u0644\u0625\u064a\u0637\u0627\u0644\u064a\u0629 \u0641\u064a \u0627\u0644\u0645\u0646\u0632\u0644\u060c \u0628\u064a\u0646 \u062d\u0635\u0629 \u0648\u0623\u062e\u0631\u0649 \u0645\u0639 \u0645\u062f\u0631\u0633\u0629 \u0633\u0627\u0646 \u0641\u064a\u062a\u0627\u0644\u0647.",
+    badge_videos:"\ud83c\udfac 10 \u062f\u0631\u0648\u0633 \u0641\u064a\u062f\u064a\u0648",badge_exercises:"\ud83d\udcdd \u062a\u0645\u0627\u0631\u064a\u0646 \u062a\u0641\u0627\u0639\u0644\u064a\u0629",badge_free:"\ud83c\udd93 \u0645\u062c\u0627\u0646\u064a \u062a\u0645\u0627\u0645\u0627\u064b",badge_levels:"\ud83c\udfaf \u0645\u0633\u062a\u0648\u064a\u0627\u062a A1 \u2192 B1",
+    sec_label:"\u0643\u064a\u0641 \u064a\u0639\u0645\u0644",sec_title:"\u0639\u0634\u0631 \u062d\u0644\u0642\u0627\u062a\u060c \u0645\u0633\u0627\u0631 \u0645\u062a\u0643\u0627\u0645\u0644",sec_desc:"\u062a\u062a\u0628\u0639 \u0643\u0644 \u062d\u0644\u0642\u0629 \u0642\u0635\u0629 \u0628\u0639\u0636 \u0627\u0644\u0637\u0644\u0627\u0628 \u0627\u0644\u0623\u062c\u0627\u0646\u0628 \u0641\u064a \u0625\u064a\u0637\u0627\u0644\u064a\u0627: \u0645\u0646 \u0627\u0644\u062a\u062d\u064a\u0627\u062a \u0627\u0644\u0623\u0648\u0644\u0649 \u0648\u0635\u0648\u0644\u0627\u064b \u0625\u0644\u0649 \u0627\u0644\u062d\u062f\u064a\u062b \u0639\u0646 \u0627\u0644\u0645\u0634\u0627\u0631\u064a\u0639 \u0627\u0644\u0645\u0633\u062a\u0642\u0628\u0644\u064a\u0629. \u0627\u062e\u062a\u0631 \u062d\u0644\u0642\u0629 \u0623\u062f\u0646\u0627\u0647 \u0644\u0645\u0634\u0627\u0647\u062f\u062a\u0647\u0627 \u0648\u062d\u0644 \u0627\u0644\u062a\u0645\u0627\u0631\u064a\u0646 \u0627\u0644\u0645\u0631\u062a\u0628\u0637\u0629 \u0628\u0647\u0627.",
+    about_title:"\ud83d\udcda \u0645\u0627\u0630\u0627 \u0633\u062a\u062c\u062f \u0641\u064a \u0643\u0644 \u062d\u0644\u0642\u0629",about_desc:"\u0643\u0644 \u062f\u0631\u0633 \u0641\u064a\u062f\u064a\u0648 \u0645\u0635\u062d\u0648\u0628 \u0628\u062a\u0645\u0627\u0631\u064a\u0646 \u062a\u0641\u0627\u0639\u0644\u064a\u0629 \u0645\u0635\u0645\u0645\u0629 \u0644\u062a\u0631\u0633\u064a\u062e \u0627\u0644\u0645\u0641\u0631\u062f\u0627\u062a \u0648\u0627\u0644\u0642\u0648\u0627\u0639\u062f \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0627\u0644\u0645\u0648\u0642\u0641 \u0627\u0644\u0645\u0631\u0648\u064a\u0651.",
+    about_li1:"\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a \u0645\u0639 \u062a\u0631\u062c\u0645\u0629 \u0648\u062d\u0648\u0627\u0631\u0627\u062a \u062d\u0642\u064a\u0642\u064a\u0629",about_li2:"\u062a\u0645\u0627\u0631\u064a\u0646 \u0645\u0641\u0631\u062f\u0627\u062a \u0648\u0641\u0647\u0645",about_li3:"\u062a\u0642\u062f\u0645 \u0637\u0628\u064a\u0639\u064a \u0645\u0646 \u0627\u0644\u0645\u0633\u062a\u0648\u0649 A1 \u0625\u0644\u0649 B1",about_li4:"\u064a\u0645\u0643\u0646\u0643 \u0645\u0634\u0627\u0647\u062f\u062a\u0647\u0627 \u0643\u0645 \u0645\u0631\u0629 \u062a\u0631\u064a\u062f\u060c \u0645\u062c\u0627\u0646\u0627\u064b",
+    footer_title:"\u0647\u0644 \u062a\u0631\u064a\u062f \u062d\u0636\u0648\u0631 \u0627\u0644\u062f\u0631\u0648\u0633 \u0627\u0644\u062d\u0636\u0648\u0631\u064a\u0629 \u0623\u064a\u0636\u0627\u064b\u061f",footer_desc:"\u062f\u0648\u0631\u0627\u062a\u0646\u0627 \u0627\u0644\u0645\u062c\u0627\u0646\u064a\u0629 \u0641\u064a \u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0625\u064a\u0637\u0627\u0644\u064a\u0629 \u0645\u0641\u062a\u0648\u062d\u0629 \u0644\u0644\u062c\u0645\u064a\u0639. \u0631\u0627\u0633\u0644\u0646\u0627 \u0644\u0644\u062a\u0633\u062c\u064a\u0644.",
+    footer_wa:"\ud83d\udcac \u0627\u062d\u062c\u0632 \u0639\u0628\u0631 \u0648\u0627\u062a\u0633\u0627\u0628",footer_test:"\ud83c\uddee\ud83c\uddf9 \u0642\u0645 \u0628\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0625\u064a\u0637\u0627\u0644\u064a\u0629",footer_back:"\u2190 \u0627\u0644\u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639"},
+  ro:{filter:"Toate nivelurile",watching:"Urm\u0103re\u0219ti acum:",prev:"Episodul anterior",next:"Episodul urm\u0103tor",open:"Deschide lec\u021bia",back:"\u00cenapoi la site",guide:"Urm\u0103re\u0219te lec\u021bia \u0219i \u00eencearc\u0103 exerci\u021biile.",progress:"Vizionate: {n} din {total}",episode_word:"Episodul",
+    hero_l1:"Materiale gratuite pentru",hero_l2:"a \u00eenv\u0103\u021ba italiana",hero_sub:"Video-lec\u021bii \u0219i exerci\u021bii interactive g\u00e2ndite pentru cei care studiaz\u0103 italiana acas\u0103, \u00eentre o lec\u021bie \u0219i alta cu Scuola San Vitale.",
+    badge_videos:"\ud83c\udfac 10 video-lec\u021bii",badge_exercises:"\ud83d\udcdd Exerci\u021bii interactive",badge_free:"\ud83c\udd93 Complet gratuit",badge_levels:"\ud83c\udfaf Niveluri A1 \u2192 B1",
+    sec_label:"Cum func\u021bioneaz\u0103",sec_title:"Zece episoade, un parcurs complet",sec_desc:"Fiecare episod urm\u0103re\u0219te povestea unor studen\u021bi str\u0103ini \u00een Italia: de la primele saluturi p\u00e2n\u0103 la a povesti planuri de viitor. Alege un episod mai jos pentru a-l viziona \u0219i a face exerci\u021biile asociate.",
+    about_title:"\ud83d\udcda Ce vei g\u0103si \u00een fiecare episod",about_desc:"Fiecare video-lec\u021bie este \u00eenso\u021bit\u0103 de exerci\u021bii interactive menite s\u0103 fixeze vocabularul \u0219i gramatica situa\u021biei povestite.",
+    about_li1:"Videoclipuri cu subtitr\u0103ri \u0219i dialoguri reale",about_li2:"Exerci\u021bii de vocabular \u0219i \u00een\u021belegere",about_li3:"Progresie natural\u0103 de la nivelul A1 la B1",about_li4:"Le po\u021bi viziona de c\u00e2te ori vrei, gratuit",
+    footer_title:"Vrei s\u0103 urmezi \u0219i lec\u021biile fa\u021b\u0103 \u00een fa\u021b\u0103?",footer_desc:"Cursurile noastre gratuite de italian\u0103 sunt deschise tuturor. Scrie-ne ca s\u0103 te \u00eenscrii.",
+    footer_wa:"\ud83d\udcac Rezerv\u0103 prin WhatsApp",footer_test:"\ud83c\uddee\ud83c\uddf9 F\u0103 Testul de Italian\u0103",footer_back:"\u2190 \u00cenapoi la site"},
+  sq:{filter:"T\u00eb gjitha nivelet",watching:"Po shikon:",prev:"Episodi i m\u00ebparsh\u00ebm",next:"Episodi tjet\u00ebr",open:"Hap m\u00ebsimin",back:"Kthehu te faqja",guide:"Shiko m\u00ebsimin dhe provo ushtrimet.",progress:"Par\u00eb: {n} nga {total}",episode_word:"Episodi",
+    hero_l1:"Materiale falas p\u00ebr",hero_l2:"t\u00eb m\u00ebsuarit e italishtes",hero_sub:"Video-m\u00ebsime dhe ushtrime interaktive t\u00eb menduara p\u00ebr ata q\u00eb studiojn\u00eb italisht n\u00eb sht\u00ebpi, mes nj\u00eb m\u00ebsimi dhe tjetrit me Scuola San Vitale.",
+    badge_videos:"\ud83c\udfac 10 video-m\u00ebsime",badge_exercises:"\ud83d\udcdd Ushtrime interaktive",badge_free:"\ud83c\udd93 Plot\u00ebsisht falas",badge_levels:"\ud83c\udfaf Nivele A1 \u2192 B1",
+    sec_label:"Si funksionon",sec_title:"Dhjet\u00eb episode, nj\u00eb udh\u00ebtim i plot\u00eb",sec_desc:"\u00c7do episod ndjek historin\u00eb e disa student\u00ebve t\u00eb huaj n\u00eb Itali: nga p\u00ebrsh\u00ebndetjet e para deri te tregimi i planeve p\u00ebr t\u00eb ardhmen. Zgjidh nj\u00eb episod m\u00eb posht\u00eb p\u00ebr ta par\u00eb dhe p\u00ebr t\u00eb b\u00ebr\u00eb ushtrimet p\u00ebrkat\u00ebse.",
+    about_title:"\ud83d\udcda \u00c7far\u00eb do t\u00eb gjesh n\u00eb \u00e7do episod",about_desc:"\u00c7do video-m\u00ebsim shoq\u00ebrohet nga ushtrime interaktive t\u00eb menduara p\u00ebr t\u00eb fiksuar fjalorin dhe gramatik\u00ebn e situat\u00ebs s\u00eb treguar.",
+    about_li1:"Video me titra dhe dialog\u00eb real\u00eb",about_li2:"Ushtrime fjalori dhe kuptimi",about_li3:"P\u00ebrparim natyror nga niveli A1 n\u00eb B1",about_li4:"Mund t'i shikosh sa her\u00eb t\u00eb duash, falas",
+    footer_title:"D\u00ebshiron t\u00eb ndjek\u00ebsh edhe m\u00ebsimet n\u00eb prezenc\u00eb?",footer_desc:"Kurset tona falas t\u00eb italishtes jan\u00eb t\u00eb hapura p\u00ebr t\u00eb gjith\u00eb. Na shkruaj p\u00ebr t'u regjistruar.",
+    footer_wa:"\ud83d\udcac Rezervo me WhatsApp",footer_test:"\ud83c\uddee\ud83c\uddf9 B\u00ebj Testin e Italishtes",footer_back:"\u2190 Kthehu te faqja"},
+  zh:{filter:"\u6240\u6709\u7ea7\u522b",watching:"\u6b63\u5728\u89c2\u770b\uff1a",prev:"\u4e0a\u4e00\u96c6",next:"\u4e0b\u4e00\u96c6",open:"\u6253\u5f00\u8bfe\u7a0b",back:"\u8fd4\u56de\u7f51\u7ad9",guide:"\u89c2\u770b\u8bfe\u7a0b\u5e76\u5c1d\u8bd5\u7ec3\u4e60\u3002",progress:"\u5df2\u89c2\u770b {n} / {total} \u96c6",episode_word:"\u7b2c",
+    hero_l1:"\u514d\u8d39\u8d44\u6599",hero_l2:"\u5b66\u4e60\u610f\u5927\u5229\u8bed",hero_sub:"\u4e13\u4e3a\u5728\u5bb6\u81ea\u5b66\u610f\u5927\u5229\u8bed\u7684\u5b66\u5458\u8bbe\u8ba1\u7684\u89c6\u9891\u8bfe\u7a0b\u548c\u4e92\u52a8\u7ec3\u4e60\uff0c\u966a\u4f34\u4f60\u5728\u5723\u7ef4\u5854\u83b1\u5b66\u6821\u8bfe\u7a0b\u4e4b\u95f4\u7ee7\u7eed\u5b66\u4e60\u3002",
+    badge_videos:"\ud83c\udfac 10\u8282\u89c6\u9891\u8bfe",badge_exercises:"\ud83d\udcdd \u4e92\u52a8\u7ec3\u4e60",badge_free:"\ud83c\udd93 \u5b8c\u5168\u514d\u8d39",badge_levels:"\ud83c\udfaf A1 \u2192 B1 \u7ea7\u522b",
+    sec_label:"\u4f7f\u7528\u65b9\u6cd5",sec_title:"\u5341\u96c6\u5b8c\u6574\u7684\u5b66\u4e60\u4e4b\u65c5",sec_desc:"\u6bcf\u4e00\u96c6\u90fd\u8bb2\u8ff0\u4e86\u51e0\u4f4d\u5728\u610f\u5927\u5229\u7684\u5916\u56fd\u5b66\u751f\u7684\u6545\u4e8b\uff1a\u4ece\u6700\u521d\u7684\u95ee\u5019\u4e00\u76f4\u5230\u8bb2\u8ff0\u672a\u6765\u7684\u8ba1\u5212\u3002\u5728\u4e0b\u9762\u9009\u62e9\u4e00\u96c6\u89c2\u770b\u5e76\u5b8c\u6210\u76f8\u5173\u7ec3\u4e60\u3002",
+    about_title:"\ud83d\udcda \u6bcf\u4e00\u96c6\u4f60\u4f1a\u5b66\u5230\u4ec0\u4e48",about_desc:"\u6bcf\u8282\u89c6\u9891\u8bfe\u90fd\u914d\u6709\u4e92\u52a8\u7ec3\u4e60\uff0c\u5e2e\u52a9\u5de9\u56fa\u6240\u8bb2\u60c5\u666f\u4e2d\u7684\u8bcd\u6c47\u548c\u8bed\u6cd5\u3002",
+    about_li1:"\u5e26\u5b57\u5e55\u548c\u771f\u5b9e\u5bf9\u8bdd\u7684\u89c6\u9891",about_li2:"\u8bcd\u6c47\u4e0e\u7406\u89e3\u7ec3\u4e60",about_li3:"\u4eceA1\u5230B1\u81ea\u7136\u8fdb\u9636",about_li4:"\u53ef\u4ee5\u514d\u8d39\u53cd\u590d\u89c2\u770b\u4efb\u610f\u6b21\u6570",
+    footer_title:"\u60f3\u540c\u65f6\u53c2\u52a0\u9762\u6388\u8bfe\u7a0b\u5417\uff1f",footer_desc:"\u6211\u4eec\u7684\u514d\u8d39\u610f\u5927\u5229\u8bed\u8bfe\u7a0b\u5411\u6240\u6709\u4eba\u5f00\u653e\u3002\u8bf7\u8054\u7cfb\u6211\u4eec\u62a5\u540d\u3002",
+    footer_wa:"\ud83d\udcac \u901a\u8fc7WhatsApp\u9884\u7ea6",footer_test:"\ud83c\uddee\ud83c\uddf9 \u505a\u610f\u5927\u5229\u8bed\u6d4b\u8bd5",footer_back:"\u2190 \u8fd4\u56de\u7f51\u7ad9"},
+  tl:{filter:"Lahat ng antas",watching:"Pinapanood:",prev:"Nakaraang episode",next:"Susunod na episode",open:"Buksan ang aralin",back:"Bumalik sa website",guide:"Panoorin ang aralin at subukan ang mga pagsasanay.",progress:"Napanood: {n} sa {total}",episode_word:"Episode",
+    hero_l1:"Libreng materyales para",hero_l2:"matuto ng Italyano",hero_sub:"Mga video-leksyon at interactive na ehersisyo na ginawa para sa mga nag-aaral ng Italyano sa bahay, sa pagitan ng mga klase sa Scuola San Vitale.",
+    badge_videos:"\ud83c\udfac 10 video-leksyon",badge_exercises:"\ud83d\udcdd Interactive na mga ehersisyo",badge_free:"\ud83c\udd93 Ganap na libre",badge_levels:"\ud83c\udfaf Mga antas A1 \u2192 B1",
+    sec_label:"Paano ito gumagana",sec_title:"Sampung episode, isang kumpletong paglalakbay",sec_desc:"Sinusundan ng bawat episode ang kuwento ng ilang dayuhang estudyante sa Italya: mula sa unang pagbati hanggang sa pag-uusap tungkol sa mga plano sa hinaharap. Pumili ng episode sa ibaba para panoorin ito at gawin ang kaugnay na mga ehersisyo.",
+    about_title:"\ud83d\udcda Ano ang mahahanap mo sa bawat episode",about_desc:"Ang bawat video-leksyon ay may kasamang interactive na mga ehersisyo na ginawa para matatak ang bokabularyo at gramatika ng sitwasyong isinalaysay.",
+    about_li1:"Mga video na may subtitle at tunay na diyalogo",about_li2:"Mga ehersisyo sa bokabularyo at pag-unawa",about_li3:"Natural na pag-unlad mula antas A1 hanggang B1",about_li4:"Maaari mong panoorin ang mga ito kahit ilang beses, libre",
+    footer_title:"Gusto mo rin bang sumali sa mga klase nang harapan?",footer_desc:"Bukas ang aming libreng mga kurso sa Italyano para sa lahat. Mag-message sa amin para magpatala.",
+    footer_wa:"\ud83d\udcac Mag-book sa WhatsApp",footer_test:"\ud83c\uddee\ud83c\uddf9 Kumuha ng Test sa Italyano",footer_back:"\u2190 Bumalik sa site"},
+  uk:{filter:"\u0423\u0441\u0456 \u0440\u0456\u0432\u043d\u0456",watching:"\u0412\u0438 \u0434\u0438\u0432\u0438\u0442\u0435\u0441\u044c:",prev:"\u041f\u043e\u043f\u0435\u0440\u0435\u0434\u043d\u0456\u0439 \u0435\u043f\u0456\u0437\u043e\u0434",next:"\u041d\u0430\u0441\u0442\u0443\u043f\u043d\u0438\u0439 \u0435\u043f\u0456\u0437\u043e\u0434",open:"\u0412\u0456\u0434\u043a\u0440\u0438\u0442\u0438 \u0443\u0440\u043e\u043a",back:"\u041f\u043e\u0432\u0435\u0440\u043d\u0443\u0442\u0438\u0441\u044f \u043d\u0430 \u0441\u0430\u0439\u0442",guide:"\u041f\u0435\u0440\u0435\u0433\u043b\u044f\u043d\u044c\u0442\u0435 \u0443\u0440\u043e\u043a \u0456 \u0432\u0438\u043a\u043e\u043d\u0430\u0439\u0442\u0435 \u0432\u043f\u0440\u0430\u0432\u0438.",progress:"\u041f\u0435\u0440\u0435\u0433\u043b\u044f\u043d\u0443\u0442\u043e: {n} \u0456\u0437 {total}",episode_word:"\u0415\u043f\u0456\u0437\u043e\u0434",
+    hero_l1:"\u0411\u0435\u0437\u043a\u043e\u0448\u0442\u043e\u0432\u043d\u0456 \u043c\u0430\u0442\u0435\u0440\u0456\u0430\u043b\u0438, \u0449\u043e\u0431",hero_l2:"\u0432\u0438\u0432\u0447\u0430\u0442\u0438 \u0456\u0442\u0430\u043b\u0456\u0439\u0441\u044c\u043a\u0443",hero_sub:"\u0412\u0456\u0434\u0435\u043e\u0443\u0440\u043e\u043a\u0438 \u0442\u0430 \u0456\u043d\u0442\u0435\u0440\u0430\u043a\u0442\u0438\u0432\u043d\u0456 \u0432\u043f\u0440\u0430\u0432\u0438 \u0434\u043b\u044f \u0442\u0438\u0445, \u0445\u0442\u043e \u0432\u0438\u0432\u0447\u0430\u0454 \u0456\u0442\u0430\u043b\u0456\u0439\u0441\u044c\u043a\u0443 \u0432\u0434\u043e\u043c\u0430, \u043c\u0456\u0436 \u0437\u0430\u043d\u044f\u0442\u0442\u044f\u043c\u0438 \u0443 Scuola San Vitale.",
+    badge_videos:"\ud83c\udfac 10 \u0432\u0456\u0434\u0435\u043e\u0443\u0440\u043e\u043a\u0456\u0432",badge_exercises:"\ud83d\udcdd \u0406\u043d\u0442\u0435\u0440\u0430\u043a\u0442\u0438\u0432\u043d\u0456 \u0432\u043f\u0440\u0430\u0432\u0438",badge_free:"\ud83c\udd93 \u041f\u043e\u0432\u043d\u0456\u0441\u0442\u044e \u0431\u0435\u0437\u043a\u043e\u0448\u0442\u043e\u0432\u043d\u043e",badge_levels:"\ud83c\udfaf \u0420\u0456\u0432\u043d\u0456 A1 \u2192 B1",
+    sec_label:"\u042f\u043a \u0446\u0435 \u043f\u0440\u0430\u0446\u044e\u0454",sec_title:"\u0414\u0435\u0441\u044f\u0442\u044c \u0435\u043f\u0456\u0437\u043e\u0434\u0456\u0432, \u043f\u043e\u0432\u043d\u0438\u0439 \u0448\u043b\u044f\u0445 \u043d\u0430\u0432\u0447\u0430\u043d\u043d\u044f",sec_desc:"\u041a\u043e\u0436\u0435\u043d \u0435\u043f\u0456\u0437\u043e\u0434 \u0440\u043e\u0437\u043f\u043e\u0432\u0456\u0434\u0430\u0454 \u0456\u0441\u0442\u043e\u0440\u0456\u044e \u043a\u0456\u043b\u044c\u043a\u043e\u0445 \u0456\u043d\u043e\u0437\u0435\u043c\u043d\u0438\u0445 \u0441\u0442\u0443\u0434\u0435\u043d\u0442\u0456\u0432 \u0432 \u0406\u0442\u0430\u043b\u0456\u0457: \u0432\u0456\u0434 \u043f\u0435\u0440\u0448\u0438\u0445 \u043f\u0440\u0438\u0432\u0456\u0442\u0430\u043d\u044c \u0434\u043e \u0440\u043e\u0437\u043f\u043e\u0432\u0456\u0434\u0456 \u043f\u0440\u043e \u043f\u043b\u0430\u043d\u0438 \u043d\u0430 \u043c\u0430\u0439\u0431\u0443\u0442\u043d\u0454. \u041e\u0431\u0435\u0440\u0438 \u0435\u043f\u0456\u0437\u043e\u0434 \u043d\u0438\u0436\u0447\u0435, \u0449\u043e\u0431 \u043f\u043e\u0434\u0438\u0432\u0438\u0442\u0438\u0441\u044f \u0439\u043e\u0433\u043e \u0439 \u0432\u0438\u043a\u043e\u043d\u0430\u0442\u0438 \u043f\u043e\u0432'\u044f\u0437\u0430\u043d\u0456 \u0432\u043f\u0440\u0430\u0432\u0438.",
+    about_title:"\ud83d\udcda \u0429\u043e \u0442\u0438 \u0437\u043d\u0430\u0439\u0434\u0435\u0448 \u0443 \u043a\u043e\u0436\u043d\u043e\u043c\u0443 \u0435\u043f\u0456\u0437\u043e\u0434\u0456",about_desc:"\u041a\u043e\u0436\u0435\u043d \u0432\u0456\u0434\u0435\u043e\u0443\u0440\u043e\u043a \u0441\u0443\u043f\u0440\u043e\u0432\u043e\u0434\u0436\u0443\u0454\u0442\u044c\u0441\u044f \u0456\u043d\u0442\u0435\u0440\u0430\u043a\u0442\u0438\u0432\u043d\u0438\u043c\u0438 \u0432\u043f\u0440\u0430\u0432\u0430\u043c\u0438, \u043f\u043e\u043a\u043b\u0438\u043a\u0430\u043d\u0438\u043c\u0438 \u0437\u0430\u043a\u0440\u0456\u043f\u0438\u0442\u0438 \u043b\u0435\u043a\u0441\u0438\u043a\u0443 \u0442\u0430 \u0433\u0440\u0430\u043c\u0430\u0442\u0438\u043a\u0443 \u043e\u043f\u0438\u0441\u0430\u043d\u043e\u0457 \u0441\u0438\u0442\u0443\u0430\u0446\u0456\u0457.",
+    about_li1:"\u0412\u0456\u0434\u0435\u043e \u0437 \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u0430\u043c\u0438 \u0442\u0430 \u0440\u0435\u0430\u043b\u044c\u043d\u0438\u043c\u0438 \u0434\u0456\u0430\u043b\u043e\u0433\u0430\u043c\u0438",about_li2:"\u0412\u043f\u0440\u0430\u0432\u0438 \u043d\u0430 \u043b\u0435\u043a\u0441\u0438\u043a\u0443 \u0442\u0430 \u0440\u043e\u0437\u0443\u043c\u0456\u043d\u043d\u044f",about_li3:"\u041f\u0440\u0438\u0440\u043e\u0434\u043d\u0438\u0439 \u043f\u0440\u043e\u0433\u0440\u0435\u0441 \u0432\u0456\u0434 \u0440\u0456\u0432\u043d\u044f A1 \u0434\u043e B1",about_li4:"\u041c\u043e\u0436\u0435\u0448 \u0434\u0438\u0432\u0438\u0442\u0438\u0441\u044f \u0457\u0445 \u0441\u043a\u0456\u043b\u044c\u043a\u0438 \u0437\u0430\u0432\u0433\u043e\u0434\u043d\u043e \u0440\u0430\u0437\u0456\u0432, \u0431\u0435\u0437\u043a\u043e\u0448\u0442\u043e\u0432\u043d\u043e",
+    footer_title:"\u0425\u043e\u0447\u0435\u0448 \u0432\u0456\u0434\u0432\u0456\u0434\u0443\u0432\u0430\u0442\u0438 \u0439 \u043e\u0447\u043d\u0456 \u0437\u0430\u043d\u044f\u0442\u0442\u044f?",footer_desc:"\u041d\u0430\u0448\u0456 \u0431\u0435\u0437\u043a\u043e\u0448\u0442\u043e\u0432\u043d\u0456 \u043a\u0443\u0440\u0441\u0438 \u0456\u0442\u0430\u043b\u0456\u0439\u0441\u044c\u043a\u043e\u0457 \u0432\u0456\u0434\u043a\u0440\u0438\u0442\u0456 \u0434\u043b\u044f \u0432\u0441\u0456\u0445. \u041d\u0430\u043f\u0438\u0448\u0438 \u043d\u0430\u043c, \u0449\u043e\u0431 \u0437\u0430\u043f\u0438\u0441\u0430\u0442\u0438\u0441\u044f.",
+    footer_wa:"\ud83d\udcac \u0417\u0430\u0431\u0440\u043e\u043d\u044e\u0432\u0430\u0442\u0438 \u0447\u0435\u0440\u0435\u0437 WhatsApp",footer_test:"\ud83c\uddee\ud83c\uddf9 \u041f\u0440\u043e\u0439\u0442\u0438 \u0442\u0435\u0441\u0442 \u0437 \u0456\u0442\u0430\u043b\u0456\u0439\u0441\u044c\u043a\u043e\u0457",footer_back:"\u2190 \u041f\u043e\u0432\u0435\u0440\u043d\u0443\u0442\u0438\u0441\u044f \u043d\u0430 \u0441\u0430\u0439\u0442"},
+  fr:{filter:"Tous les niveaux",watching:"Vous regardez :",prev:"\u00c9pisode pr\u00e9c\u00e9dent",next:"\u00c9pisode suivant",open:"Ouvrir la le\u00e7on",back:"Retour au site",guide:"Regardez la le\u00e7on et essayez les exercices.",progress:"Vus : {n} sur {total}",episode_word:"\u00c9pisode",
+    hero_l1:"Mat\u00e9riel gratuit pour",hero_l2:"apprendre l'italien",hero_sub:"Vid\u00e9o-le\u00e7ons et exercices interactifs pens\u00e9s pour ceux qui \u00e9tudient l'italien \u00e0 la maison, entre deux cours \u00e0 la Scuola San Vitale.",
+    badge_videos:"\ud83c\udfac 10 vid\u00e9o-le\u00e7ons",badge_exercises:"\ud83d\udcdd Exercices interactifs",badge_free:"\ud83c\udd93 Enti\u00e8rement gratuit",badge_levels:"\ud83c\udfaf Niveaux A1 \u2192 B1",
+    sec_label:"Comment \u00e7a marche",sec_title:"Dix \u00e9pisodes, un parcours complet",sec_desc:"Chaque \u00e9pisode suit l'histoire de quelques \u00e9tudiants \u00e9trangers en Italie : des premi\u00e8res salutations jusqu'\u00e0 raconter des projets futurs. Choisis un \u00e9pisode ci-dessous pour le regarder et faire les exercices associ\u00e9s.",
+    about_title:"\ud83d\udcda Ce que tu trouveras dans chaque \u00e9pisode",about_desc:"Chaque vid\u00e9o-le\u00e7on est accompagn\u00e9e d'exercices interactifs pens\u00e9s pour fixer le vocabulaire et la grammaire de la situation racont\u00e9e.",
+    about_li1:"Vid\u00e9os avec sous-titres et dialogues r\u00e9els",about_li2:"Exercices de vocabulaire et de compr\u00e9hension",about_li3:"Progression naturelle du niveau A1 au B1",about_li4:"Tu peux les regarder autant de fois que tu veux, gratuitement",
+    footer_title:"Tu veux aussi suivre les cours en pr\u00e9sentiel ?",footer_desc:"Nos cours gratuits d'italien sont ouverts \u00e0 toutes et \u00e0 tous. \u00c9cris-nous pour t'inscrire.",
+    footer_wa:"\ud83d\udcac R\u00e9server via WhatsApp",footer_test:"\ud83c\uddee\ud83c\uddf9 Faire le Test d'Italien",footer_back:"\u2190 Retour au site"},
+  en:{filter:"All levels",watching:"Now watching:",prev:"Previous episode",next:"Next episode",open:"Open the lesson",back:"Back to the website",guide:"Watch the lesson and try the exercises.",progress:"Watched: {n} of {total}",episode_word:"Episode",
+    hero_l1:"Free material to",hero_l2:"learn Italian",hero_sub:"Video lessons and interactive exercises designed for anyone studying Italian at home, between classes at Scuola San Vitale.",
+    badge_videos:"\ud83c\udfac 10 video lessons",badge_exercises:"\ud83d\udcdd Interactive exercises",badge_free:"\ud83c\udd93 Completely free",badge_levels:"\ud83c\udfaf Levels A1 \u2192 B1",
+    sec_label:"How it works",sec_title:"Ten episodes, one complete journey",sec_desc:"Each episode follows the story of some foreign students in Italy: from the first greetings to talking about future plans. Choose an episode below to watch it and do the related exercises.",
+    about_title:"\ud83d\udcda What you'll find in each episode",about_desc:"Each video lesson comes with interactive exercises designed to lock in the vocabulary and grammar of the situation it tells.",
+    about_li1:"Videos with subtitles and real dialogues",about_li2:"Vocabulary and comprehension exercises",about_li3:"Natural progression from level A1 to B1",about_li4:"You can watch them as many times as you like, for free",
+    footer_title:"Want to join the in-person classes too?",footer_desc:"Our free Italian courses are open to everyone. Message us to enrol.",
+    footer_wa:"\ud83d\udcac Book via WhatsApp",footer_test:"\ud83c\uddee\ud83c\uddf9 Take the Italian Test",footer_back:"\u2190 Back to the site"}
+};
+let currentLang = 'it';
+function setLang(lang) {
+  if (!ML[lang]) return;
+  currentLang = lang;
+  try { localStorage.setItem('ssv_lang', lang); } catch (e) {}
+  const tr = ML[lang];
+  const rtl = lang === 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-ui]').forEach(element => {
+    const key = element.dataset.ui;
+    if (tr[key] === undefined) return;
+    element.textContent = tr[key];
+    element.lang = lang;
+    if (rtl) element.dir = 'rtl'; else element.removeAttribute('dir');
+    if (key === 'back') element.href = lang === 'it' ? '/' : '/' + lang + '/';
+  });
+  document.getElementById('prevEp').setAttribute('aria-label', tr.prev);
+  document.getElementById('nextEp').setAttribute('aria-label', tr.next);
+  document.getElementById('progressLabel').lang = lang;
+  document.querySelectorAll('.lang-switcher button').forEach(b => {
+    b.classList.remove('active');
+    if (b.getAttribute('onclick') === `setLang('${lang}')`) b.classList.add('active');
+  });
+  updateProgressUI();
+  const active = document.querySelector('.ep-card.active');
+  if (active) updateEpLabel(Number(active.dataset.ep));
+}
 
 const episodeTitles = {
   1:"Mi chiamo Li Li", 2:"Andiamo a scuola", 3:"Ecco la mia famiglia",
@@ -476,10 +596,14 @@ function updateProgressUI() {
   const fill = document.getElementById('progressFill');
   const label = document.getElementById('progressLabel');
   if (fill) fill.style.width = pct + '%';
-  if (label) label.textContent = ui.progress.replace('{n}', watched.size).replace('{total}', TOTAL_EP);
+  if (label) label.textContent = ML[currentLang].progress.replace('{n}', watched.size).replace('{total}', TOTAL_EP);
   document.querySelectorAll('.ep-card').forEach(c => {
     c.classList.toggle('watched', watched.has(Number(c.dataset.ep)));
   });
+}
+
+function updateEpLabel(n) {
+  document.getElementById('epLabel').textContent = ML[currentLang].episode_word + ' ' + n + ' — ' + episodeTitles[n];
 }
 
 function selectEpisode(n, opts) {
@@ -495,7 +619,7 @@ function selectEpisode(n, opts) {
     c.classList.toggle('active', isActive);
     c.setAttribute('aria-current', isActive ? 'true' : 'false');
   });
-  document.getElementById('epLabel').textContent = 'Episodio ' + n + ' — ' + episodeTitles[n];
+  updateEpLabel(n);
   document.getElementById('prevEp').disabled = n <= 1;
   document.getElementById('nextEp').disabled = n >= TOTAL_EP;
 
@@ -548,6 +672,8 @@ document.querySelectorAll('.filter-chip').forEach(chip => {
     });
   });
 });
+
+setLang((() => { try { return localStorage.getItem('ssv_lang'); } catch (e) { return null; } })() || 'it');
 
 (function init() {
   const params = new URLSearchParams(window.location.search);

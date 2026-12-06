@@ -274,6 +274,21 @@ a { color: inherit; text-decoration: none; }
    needs the footer's own light-on-dark muted tone instead of --fg-muted (built for light backgrounds). */
 .credit-box { max-width: 780px; margin: 30px auto 0; text-align:center; font-size: .82rem; color: rgba(255,255,255,.6); padding-top: 18px; border-top: 1px solid rgba(255,255,255,.15); }
 
+/* ── LANGUAGE SWITCHER (same languages/preference as index.html and test.html) ──── */
+.lang-switcher { position: fixed; top: 50%; right: 0; transform: translateY(-50%); z-index: 150; display: flex; flex-direction: column; gap: 2px; }
+.lang-switcher button {
+  background: var(--green-dark); color: #fff;
+  font-size: 10px; font-weight: 700; font-family: inherit;
+  padding: 6px 8px; width: 36px; text-align: center; letter-spacing: .02em;
+  opacity: .70; border: none; cursor: pointer;
+  transition: opacity .2s, background .2s;
+}
+.lang-switcher button.active, .lang-switcher button:hover { opacity: 1; background: var(--italian-red); }
+@media (max-width: 640px) {
+  .lang-switcher { position: static; transform: none; flex-direction: row; background: var(--green-dark); }
+  .lang-switcher button { flex: 1; width: auto; min-height: 44px; padding: 6px 0; font-size: 11px; opacity: .85; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
@@ -301,21 +316,35 @@ a { color: inherit; text-decoration: none; }
 <nav class="topbar">
   <div class="page-wrap topbar-inner">
     <div class="topbar-brand">Scuola San Vitale — Verbi italiani</div>
-    <a href="./" class="topbar-back" data-ui="back">← Torna al sito</a>
+    <a href="./" class="topbar-back" data-i18n="back">← Torna al sito</a>
   </div>
 </nav>
+
+<!-- LANG SIDEBAR (same languages/choice as index.html and test.html; shares ssv_lang) -->
+<div class="lang-switcher" id="langSwitcher">
+  <button onclick="setLang('it')" class="active">IT</button>
+  <button onclick="setLang('es')">ES</button>
+  <button onclick="setLang('ar')">AR</button>
+  <button onclick="setLang('ro')">RO</button>
+  <button onclick="setLang('sq')">SQ</button>
+  <button onclick="setLang('zh')">ZH</button>
+  <button onclick="setLang('tl')">TL</button>
+  <button onclick="setLang('uk')">UK</button>
+  <button onclick="setLang('fr')">FR</button>
+  <button onclick="setLang('en')">EN</button>
+</div>
 
 <!-- ── HERO ── -->
 <header class="hero">
   <div class="page-wrap hero-inner">
     <span class="hero-flag">🇮🇹</span>
-    <h1>Coniuga i verbi<br><span>in tempo reale</span></h1>
-    <p>Scegli un verbo e un tempo verbale: vedi subito la coniugazione completa, quando si usa e perché. Poi mettiti alla prova con esercizi gratuiti.</p>
+    <h1><span data-i18n="hero_l1">Coniuga i verbi</span><br><span data-i18n="hero_l2">in tempo reale</span></h1>
+    <p data-i18n="hero_sub">Scegli un verbo e un tempo verbale: vedi subito la coniugazione completa, quando si usa e perché. Poi mettiti alla prova con esercizi gratuiti.</p>
     <div class="hero-badges">
-      <span class="badge">🔤 17 verbi, 7 tempi</span>
-      <span class="badge">🎯 Livelli A1 → B1</span>
-      <span class="badge">✏️ Esercizi interattivi</span>
-      <span class="badge">🆓 Completamente gratuito</span>
+      <span class="badge" data-i18n="badge_count">🔤 17 verbi, 7 tempi</span>
+      <span class="badge" data-i18n="badge_levels">🎯 Livelli A1 → B1</span>
+      <span class="badge" data-i18n="badge_exercises">✏️ Esercizi interattivi</span>
+      <span class="badge" data-i18n="badge_free">🆓 Completamente gratuito</span>
     </div>
   </div>
 </header>
@@ -325,23 +354,23 @@ a { color: inherit; text-decoration: none; }
 <!-- ── CONIUGATORE ── -->
 <section class="section" id="coniugatore">
   <div class="page-wrap">
-    <h2 class="section-title">Scegli un verbo e un tempo</h2>
-    <p class="section-desc">Il coniugatore mostra subito la coniugazione completa e una breve spiegazione di quando si usa quel tempo verbale.</p>
+    <h2 class="section-title" data-i18n="sec1_title">Scegli un verbo e un tempo</h2>
+    <p class="section-desc" data-i18n="sec1_desc">Il coniugatore mostra subito la coniugazione completa e una breve spiegazione di quando si usa quel tempo verbale.</p>
 
     <div class="tense-tabs" id="tenseTabs" role="group" aria-label="Scegli il tempo verbale">
-      <button type="button" class="tense-tab active" data-tense="presente" aria-pressed="true">Presente</button>
-      <button type="button" class="tense-tab" data-tense="passatoProssimo" aria-pressed="false">Passato prossimo</button>
-      <button type="button" class="tense-tab" data-tense="imperfetto" aria-pressed="false">Imperfetto</button>
-      <button type="button" class="tense-tab" data-tense="futuro" aria-pressed="false">Futuro</button>
-      <button type="button" class="tense-tab" data-tense="condizionale" aria-pressed="false">Condizionale</button>
-      <button type="button" class="tense-tab" data-tense="congiuntivo" aria-pressed="false">Congiuntivo</button>
-      <button type="button" class="tense-tab" data-tense="imperativo" aria-pressed="false">Imperativo</button>
+      <button type="button" class="tense-tab active" data-tense="presente" aria-pressed="true" data-i18n="tab_presente">Presente</button>
+      <button type="button" class="tense-tab" data-tense="passatoProssimo" aria-pressed="false" data-i18n="tab_passatoprossimo">Passato prossimo</button>
+      <button type="button" class="tense-tab" data-tense="imperfetto" aria-pressed="false" data-i18n="tab_imperfetto">Imperfetto</button>
+      <button type="button" class="tense-tab" data-tense="futuro" aria-pressed="false" data-i18n="tab_futuro">Futuro</button>
+      <button type="button" class="tense-tab" data-tense="condizionale" aria-pressed="false" data-i18n="tab_condizionale">Condizionale</button>
+      <button type="button" class="tense-tab" data-tense="congiuntivo" aria-pressed="false" data-i18n="tab_congiuntivo">Congiuntivo</button>
+      <button type="button" class="tense-tab" data-tense="imperativo" aria-pressed="false" data-i18n="tab_imperativo">Imperativo</button>
     </div>
 
     <div class="conjugator">
       <div class="conjugator__controls">
         <div class="conjugator__field">
-          <label for="verbSelect">Verbo</label>
+          <label for="verbSelect" data-i18n="lbl_verbo">Verbo</label>
           <select id="verbSelect" class="verb-select"></select>
         </div>
       </div>
@@ -354,24 +383,24 @@ a { color: inherit; text-decoration: none; }
 <!-- ── QUIZ ── -->
 <section class="section" style="padding-top:0" id="esercizi">
   <div class="page-wrap">
-    <h2 class="section-title">Mettiti alla prova: esercizi di coniugazione</h2>
-    <p class="section-desc">15 domande originali su cinque tempi verbali. Scegli la risposta giusta o scrivi la forma corretta del verbo tra parentesi.</p>
+    <h2 class="section-title" data-i18n="sec2_title">Mettiti alla prova: esercizi di coniugazione</h2>
+    <p class="section-desc" data-i18n="sec2_desc">15 domande originali su cinque tempi verbali. Scegli la risposta giusta o scrivi la forma corretta del verbo tra parentesi.</p>
 
     <div class="quiz-card" id="quizCard">
       <div id="quizPlay">
         <div class="quiz-meta">
-          <span>Domanda <strong id="qNum">1</strong> di <strong id="qTotal">15</strong></span>
-          <span class="quiz-score-live">✅ <span id="qScore">0</span> corrette</span>
+          <span><span data-i18n="q_domanda">Domanda</span> <strong id="qNum">1</strong> <span data-i18n="q_di">di</span> <strong id="qTotal">15</strong></span>
+          <span class="quiz-score-live">✅ <span id="qScore">0</span> <span data-i18n="q_corrette">corrette</span></span>
         </div>
         <div class="quiz-progress-track"><div class="quiz-progress-fill" id="qProgress"></div></div>
         <div id="qContainer"></div>
-        <button type="button" class="quiz-next" id="qNext">Prossima domanda →</button>
+        <button type="button" class="quiz-next" id="qNext" data-i18n="btn_next">Prossima domanda →</button>
       </div>
       <div id="quizResult" class="quiz-result" hidden>
         <span class="quiz-result__emoji" id="qrEmoji">🎉</span>
         <div class="quiz-result__score" id="qrScore">12/15</div>
         <p class="quiz-result__msg" id="qrMsg"></p>
-        <button type="button" class="quiz-restart" id="qRestart">🔄 Riprova (ordine diverso)</button>
+        <button type="button" class="quiz-restart" id="qRestart" data-i18n="btn_restart">🔄 Riprova (ordine diverso)</button>
       </div>
     </div>
   </div>
@@ -380,14 +409,14 @@ a { color: inherit; text-decoration: none; }
 <!-- ── CTA FOOTER ── -->
 <section class="cta-footer">
   <div class="page-wrap">
-    <h3>🏫 Vuoi imparare anche in classe?</h3>
-    <p>I corsi della Scuola San Vitale sono completamente gratuiti. Scrivici per sapere orari e livelli.</p>
+    <h3 data-i18n="footer_title">🏫 Vuoi imparare anche in classe?</h3>
+    <p data-i18n="footer_desc">I corsi della Scuola San Vitale sono completamente gratuiti. Scrivici per sapere orari e livelli.</p>
     <div class="cta-row">
-      <a href="https://wa.me/393462110985?text=Ciao%2C%20vorrei%20informazioni%20per%20iscrivermi%20al%20corso%20di%20italiano%20gratuito." target="_blank" rel="noopener" class="btn-cta-wa">💬 Prenota via WhatsApp</a>
-      <a href="test.html" class="btn-cta-out">🇮🇹 Fai il Test di Italiano</a>
-      <a href="./" class="btn-cta-out">← Torna al sito</a>
+      <a href="https://wa.me/393462110985?text=Ciao%2C%20vorrei%20informazioni%20per%20iscrivermi%20al%20corso%20di%20italiano%20gratuito." target="_blank" rel="noopener" class="btn-cta-wa" data-i18n="footer_wa">💬 Prenota via WhatsApp</a>
+      <a href="test.html" class="btn-cta-out" data-i18n="footer_test">🇮🇹 Fai il Test di Italiano</a>
+      <a href="./" class="btn-cta-out" data-i18n="footer_back">← Torna al sito</a>
     </div>
-    <div class="credit-box">Contenuti originali creati dalla Scuola San Vitale — Caritas Como, per la pratica libera e gratuita dell'italiano.</div>
+    <div class="credit-box" data-i18n="credit">Contenuti originali creati dalla Scuola San Vitale — Caritas Como, per la pratica libera e gratuita dell'italiano.</div>
   </div>
 </section>
 
@@ -580,16 +609,6 @@ function conjugate(verb, tense){
   return conjugateRegular(data, tense);
 }
 
-const TENSE_USE = {
-  presente: 'Azioni abituali, verità generali e, nel parlato, anche piani immediati ("Domani <strong>parto</strong> per Como").',
-  passatoProssimo: 'Il passato di tutti i giorni per azioni concluse. Si forma con <strong>avere</strong> o <strong>essere</strong> + participio passato.',
-  imperfetto: 'Descrizioni, abitudini passate e azioni senza un confine netto nel tempo: "Da bambino <strong>giocavo</strong> sempre fuori".',
-  futuro: 'Piani e previsioni, ma anche una supposizione sul presente: "Non risponde, <strong>sarà</strong> impegnato".',
-  condizionale: 'Richieste gentili, desideri e ipotesi: "<strong>Vorrei</strong> un caffè", "<strong>Potresti</strong> ripetere?".',
-  congiuntivo: 'Opinioni, dubbi e desideri, di solito dopo "che": "Penso che <strong>sia</strong> tardi", "Spero che tu <strong>venga</strong>".',
-  imperativo: 'Ordini, istruzioni e inviti diretti: "<strong>Vieni</strong> qui!", "<strong>Aspetti</strong> un attimo, signora".'
-};
-
 function renderTable(verb, tense){
   const table = document.getElementById('conjTable');
   table.className = 'conj-table' + (tense === 'imperativo' ? ' conj-table--imperative' : '');
@@ -612,11 +631,12 @@ function renderTable(verb, tense){
     const forms = conjugate(verb, tense);
     rows = PERSONS.map((p, i) => [p, forms[i]]);
   }
-  table.innerHTML = '<thead><tr><th scope="col">Persona</th><th scope="col">Forma</th></tr></thead><tbody>'
+  const tr = VT[currentLang];
+  table.innerHTML = `<thead><tr><th scope="col">${tr.th_persona}</th><th scope="col">${tr.th_forma}</th></tr></thead><tbody>`
     + rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') + '</tbody>';
   const useBox = document.getElementById('tenseUse');
-  let note = TENSE_USE[tense];
-  if (tense === 'imperativo' && data.imperativoNote) note += ' Con "' + verb + '": ' + data.imperativoNote + '.';
+  let note = tr['use_' + tense];
+  if (tense === 'imperativo' && data.imperativoNote) note += ' ' + tr.imperativo_note_prefix + ' "' + verb + '": ' + data.imperativoNote + '.';
   useBox.innerHTML = note;
 }
 
@@ -635,7 +655,6 @@ document.querySelectorAll('.tense-tab').forEach(tab => {
     refreshConjugator();
   });
 });
-refreshConjugator();
 
 /* ═══════════════════════════════════════════════════════
    QUIZ — 15 original sentences written for this page.
@@ -696,7 +715,7 @@ function renderQuestion(){
   if (q.verb){
     const hint = document.createElement('span');
     hint.className = 'hint';
-    hint.textContent = 'Verbo: ' + q.verb.replace(/[()]/g, '');
+    hint.textContent = VT[currentLang].hint_verbo + ' ' + q.verb.replace(/[()]/g, '');
     sentence.appendChild(hint);
   }
   container.appendChild(sentence);
@@ -719,10 +738,10 @@ function renderQuestion(){
     const row = document.createElement('div');
     row.className = 'quiz-input-row';
     const input = document.createElement('input');
-    input.className = 'quiz-input'; input.type = 'text'; input.placeholder = 'Scrivi la forma corretta…';
+    input.className = 'quiz-input'; input.type = 'text'; input.placeholder = VT[currentLang].ph_answer;
     input.autocomplete = 'off'; input.autocapitalize = 'off'; input.spellcheck = false;
     const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'quiz-check'; btn.textContent = 'Controlla ✓';
+    btn.type = 'button'; btn.className = 'quiz-check'; btn.textContent = VT[currentLang].btn_check;
     btn.addEventListener('click', () => answerScrittura(input, q));
     input.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); answerScrittura(input, q); } });
     row.appendChild(input); row.appendChild(btn);
@@ -737,8 +756,9 @@ function renderQuestion(){
 function showFeedback(isCorrect, correctText, expl){
   const fb = document.getElementById('qFeedback');
   fb.className = 'quiz-feedback show ' + (isCorrect ? 'correct-fb' : 'wrong-fb');
+  const tr = VT[currentLang];
   fb.innerHTML = `<span class="quiz-feedback-icon">${isCorrect ? '🎉' : '❌'}</span>
-    <div><strong>${isCorrect ? 'Corretto!' : 'Risposta corretta: ' + correctText}</strong><span>${expl}</span></div>`;
+    <div><strong>${isCorrect ? tr.feedback_correct : tr.feedback_wrong_prefix + correctText}</strong><span>${expl}</span></div>`;
   if (isCorrect) qState.correct++;
   document.getElementById('qScore').textContent = qState.correct;
   document.getElementById('qNext').classList.add('show');
@@ -756,7 +776,7 @@ function answerScelta(btn, chosenSlot, correctSlot, q){
 }
 function answerScrittura(input, q){
   if (qState.answered) return;
-  if (!input.value.trim()){ input.placeholder = 'Scrivi una risposta prima di controllare'; input.focus(); return; }
+  if (!input.value.trim()){ input.placeholder = VT[currentLang].ph_required; input.focus(); return; }
   qState.answered = true;
   const isCorrect = normalize(input.value) === normalize(q.correct);
   input.disabled = true;
@@ -778,36 +798,81 @@ function showResult(){
   const result = document.getElementById('quizResult');
   result.hidden = false;
   const pct = Math.round((qState.correct / QUIZ.length) * 100);
+  const tr = VT[currentLang];
   let emoji, msg;
-  if (pct >= 90){ emoji = '🏆'; msg = 'Eccellente! Conosci davvero bene i verbi italiani.'; }
-  else if (pct >= 70){ emoji = '🎉'; msg = 'Ottimo lavoro! Continua a esercitarti con il coniugatore qui sopra.'; }
-  else if (pct >= 50){ emoji = '👍'; msg = 'Buon inizio. Rivedi i tempi verbali con cui hai avuto più difficoltà.'; }
-  else { emoji = '💪'; msg = 'Va bene sbagliare: usa il coniugatore per rivedere ogni tempo, poi riprova.'; }
+  if (pct >= 90){ emoji = '🏆'; msg = tr.rt90; }
+  else if (pct >= 70){ emoji = '🎉'; msg = tr.rt70; }
+  else if (pct >= 50){ emoji = '👍'; msg = tr.rt50; }
+  else { emoji = '💪'; msg = tr.rt0; }
   document.getElementById('qrEmoji').textContent = emoji;
   document.getElementById('qrScore').textContent = qState.correct + '/' + QUIZ.length;
   document.getElementById('qrMsg').textContent = msg;
 }
 document.getElementById('qRestart').addEventListener('click', startQuiz);
-startQuiz();
 
 /* ═══════════════════════════════════════════════════════
-   CHROME TRANSLATION — same array convention as materiale.html,
-   reading the ssv_lang preference set on the home page.
+   CHROME TRANSLATION — full data-i18n dictionary, same
+   convention and ssv_lang preference as index.html/test.html.
+   The exercise sentences, options and explanations stay
+   Italian on purpose (they test/explain Italian); only the
+   surrounding interface translates.
 ═══════════════════════════════════════════════════════ */
-const labels = {"it":["← Torna al sito"],"es":["← Volver al sitio"],"ar":["← العودة إلى الموقع"],"ro":["← Înapoi la site"],"sq":["← Kthehu te faqja"],"zh":["← 返回首页"],"tl":["← Bumalik sa site"],"uk":["← Повернутися на сайт"],"fr":["← Retour au site"],"en":["← Back to the site"]};
-const labelKeys = ['back'];
-let preferredLanguage = 'it';
-try {
-  const saved = localStorage.getItem('ssv_lang');
-  if (Object.hasOwn(labels, saved)) preferredLanguage = saved;
-} catch {}
-const ui = Object.fromEntries(labelKeys.map((key, index) => [key, labels[preferredLanguage][index]]));
-document.querySelectorAll('[data-ui]').forEach(element => {
-  element.textContent = ui[element.dataset.ui];
-  element.lang = preferredLanguage;
-  if (preferredLanguage === 'ar') element.dir = 'rtl';
-  if (element.dataset.ui === 'back') element.href = preferredLanguage === 'it' ? '/' : '/' + preferredLanguage + '/';
-});
+const VT = {
+  it:{back:"← Torna al sito",hero_l1:"Coniuga i verbi",hero_l2:"in tempo reale",hero_sub:"Scegli un verbo e un tempo verbale: vedi subito la coniugazione completa, quando si usa e perché. Poi mettiti alla prova con esercizi gratuiti.",badge_count:"🔤 17 verbi, 7 tempi",badge_levels:"🎯 Livelli A1 → B1",badge_exercises:"✏️ Esercizi interattivi",badge_free:"🆓 Completamente gratuito",sec1_title:"Scegli un verbo e un tempo",sec1_desc:"Il coniugatore mostra subito la coniugazione completa e una breve spiegazione di quando si usa quel tempo verbale.",tab_presente:"Presente",tab_passatoprossimo:"Passato prossimo",tab_imperfetto:"Imperfetto",tab_futuro:"Futuro",tab_condizionale:"Condizionale",tab_congiuntivo:"Congiuntivo",tab_imperativo:"Imperativo",lbl_verbo:"Verbo",use_presente:'Azioni abituali, verità generali e, nel parlato, anche piani immediati ("Domani <strong>parto</strong> per Como").',use_passatoProssimo:'Il passato di tutti i giorni per azioni concluse. Si forma con <strong>avere</strong> o <strong>essere</strong> + participio passato.',use_imperfetto:'Descrizioni, abitudini passate e azioni senza un confine netto nel tempo: "Da bambino <strong>giocavo</strong> sempre fuori".',use_futuro:'Piani e previsioni, ma anche una supposizione sul presente: "Non risponde, <strong>sarà</strong> impegnato".',use_condizionale:'Richieste gentili, desideri e ipotesi: "<strong>Vorrei</strong> un caffè", "<strong>Potresti</strong> ripetere?".',use_congiuntivo:'Opinioni, dubbi e desideri, di solito dopo "che": "Penso che <strong>sia</strong> tardi", "Spero che tu <strong>venga</strong>".',use_imperativo:'Ordini, istruzioni e inviti diretti: "<strong>Vieni</strong> qui!", "<strong>Aspetti</strong> un attimo, signora".',imperativo_note_prefix:"Con",th_persona:"Persona",th_forma:"Forma",sec2_title:"Mettiti alla prova: esercizi di coniugazione",sec2_desc:"15 domande originali su cinque tempi verbali. Scegli la risposta giusta o scrivi la forma corretta del verbo tra parentesi.",q_domanda:"Domanda",q_di:"di",q_corrette:"corrette",hint_verbo:"Verbo:",ph_answer:"Scrivi la forma corretta…",ph_required:"Scrivi una risposta prima di controllare",btn_check:"Controlla ✓",feedback_correct:"Corretto!",feedback_wrong_prefix:"Risposta corretta: ",btn_next:"Prossima domanda →",rt90:"Eccellente! Conosci davvero bene i verbi italiani.",rt70:"Ottimo lavoro! Continua a esercitarti con il coniugatore qui sopra.",rt50:"Buon inizio. Rivedi i tempi verbali con cui hai avuto più difficoltà.",rt0:"Va bene sbagliare: usa il coniugatore per rivedere ogni tempo, poi riprova.",btn_restart:"🔄 Riprova (ordine diverso)",footer_title:"🏫 Vuoi imparare anche in classe?",footer_desc:"I corsi della Scuola San Vitale sono completamente gratuiti. Scrivici per sapere orari e livelli.",footer_wa:"💬 Prenota via WhatsApp",footer_test:"🇮🇹 Fai il Test di Italiano",footer_back:"← Torna al sito",credit:"Contenuti originali creati dalla Scuola San Vitale — Caritas Como, per la pratica libera e gratuita dell'italiano."},
+
+  es:{back:"← Volver al sitio",hero_l1:"Conjuga los verbos",hero_l2:"en tiempo real",hero_sub:"Elige un verbo y un tiempo verbal: ve al instante la conjugación completa, cuándo se usa y por qué. Luego ponte a prueba con ejercicios gratuitos.",badge_count:"🔤 17 verbos, 7 tiempos",badge_levels:"🎯 Niveles A1 → B1",badge_exercises:"✏️ Ejercicios interactivos",badge_free:"🆓 Completamente gratis",sec1_title:"Elige un verbo y un tiempo",sec1_desc:"El conjugador muestra al instante la conjugación completa y una breve explicación de cuándo se usa ese tiempo verbal.",tab_presente:"Presente",tab_passatoprossimo:"Pretérito perfecto",tab_imperfetto:"Imperfecto",tab_futuro:"Futuro",tab_condizionale:"Condicional",tab_congiuntivo:"Subjuntivo",tab_imperativo:"Imperativo",lbl_verbo:"Verbo",use_presente:'Acciones habituales, verdades generales y, en el habla, también planes inmediatos ("Mañana <strong>parto</strong> para Como").',use_passatoProssimo:'El pasado de todos los días para acciones terminadas. Se forma con <strong>avere</strong> o <strong>essere</strong> + participio pasado.',use_imperfetto:'Descripciones, costumbres pasadas y acciones sin un límite claro en el tiempo: "De niño <strong>giocavo</strong> siempre fuera".',use_futuro:'Planes y predicciones, pero también una suposición sobre el presente: "No contesta, seguramente <strong>sarà</strong> ocupado".',use_condizionale:'Peticiones amables, deseos e hipótesis: "<strong>Vorrei</strong> un café", "¿<strong>Potresti</strong> repetir?".',use_congiuntivo:'Opiniones, dudas y deseos, normalmente después de "che": "Creo que ya <strong>sia</strong> tarde", "Espero que tú <strong>venga</strong>".',use_imperativo:'Órdenes, instrucciones e invitaciones directas: "¡<strong>Vieni</strong> aquí!", "<strong>Aspetti</strong> un momento, señora".',imperativo_note_prefix:"Con",th_persona:"Persona",th_forma:"Forma",sec2_title:"Ponte a prueba: ejercicios de conjugación",sec2_desc:"15 preguntas originales sobre cinco tiempos verbales. Elige la respuesta correcta o escribe la forma correcta del verbo entre paréntesis.",q_domanda:"Pregunta",q_di:"de",q_corrette:"correctas",hint_verbo:"Verbo:",ph_answer:"Escribe la forma correcta…",ph_required:"Escribe una respuesta antes de comprobar",btn_check:"Comprobar ✓",feedback_correct:"¡Correcto!",feedback_wrong_prefix:"Respuesta correcta: ",btn_next:"Siguiente pregunta →",rt90:"¡Excelente! Conoces muy bien los verbos italianos.",rt70:"¡Muy buen trabajo! Sigue practicando con el conjugador de arriba.",rt50:"Buen comienzo. Repasa los tiempos verbales con los que tuviste más dificultad.",rt0:"No pasa nada por equivocarse: usa el conjugador para repasar cada tiempo y vuelve a intentarlo.",btn_restart:"🔄 Reintentar (orden distinto)",footer_title:"🏫 ¿Quieres aprender también en clase?",footer_desc:"Los cursos de la Scuola San Vitale son completamente gratuitos. Escríbenos para saber horarios y niveles.",footer_wa:"💬 Reserva vía WhatsApp",footer_test:"🇮🇹 Haz el Test de Italiano",footer_back:"← Volver al sitio",credit:"Contenidos originales creados por la Scuola San Vitale — Caritas Como, para la práctica libre y gratuita del italiano."},
+
+  ar:{back:"← العودة إلى الموقع",hero_l1:"صرّف الأفعال",hero_l2:"في الوقت الحقيقي",hero_sub:"اختر فعلاً وزمناً: شاهد فوراً التصريف الكامل، ومتى يُستخدم ولماذا. ثم اختبر نفسك بتمارين مجانية.",badge_count:"🔤 17 فعلاً، 7 أزمنة",badge_levels:"🎯 مستويات A1 → B1",badge_exercises:"✏️ تمارين تفاعلية",badge_free:"🆓 مجاني تماماً",sec1_title:"اختر فعلاً وزمناً",sec1_desc:"يعرض المصرّف فوراً التصريف الكامل مع شرح موجز لمتى يُستخدم هذا الزمن.",tab_presente:"المضارع",tab_passatoprossimo:"الماضي القريب",tab_imperfetto:"الماضي الناقص",tab_futuro:"المستقبل",tab_condizionale:"الشرطي",tab_congiuntivo:"الشرطي الافتراضي",tab_imperativo:"الأمر",lbl_verbo:"الفعل",use_presente:'أفعال معتادة وحقائق عامة، وفي الحديث اليومي أيضاً خطط فورية ("غداً <strong>parto</strong> إلى كومو").',use_passatoProssimo:'الماضي اليومي للأفعال المنتهية. يتكوّن من <strong>avere</strong> أو <strong>essere</strong> + التصريف الماضي.',use_imperfetto:'أوصاف وعادات ماضية وأفعال بلا حدّ زمني واضح: "في طفولتي كنت دائماً <strong>giocavo</strong> في الخارج".',use_futuro:'خطط وتوقعات، وأيضاً تخمين حول الحاضر: "لا يردّ، لا بدّ أنه <strong>sarà</strong> مشغول".',use_condizionale:'طلبات مهذبة ورغبات وافتراضات: "<strong>Vorrei</strong> قهوة"، "<strong>Potresti</strong> تكرار ذلك؟".',use_congiuntivo:'آراء وشكوك ورغبات، عادة بعد "che": "أظن أن الوقت <strong>sia</strong> متأخر"، "أتمنى أن <strong>venga</strong>".',use_imperativo:'أوامر وتعليمات ودعوات مباشرة: "<strong>Vieni</strong> هنا!"، "<strong>Aspetti</strong> لحظة يا سيدتي".',imperativo_note_prefix:"مع",th_persona:"الضمير",th_forma:"الصيغة",sec2_title:"اختبر نفسك: تمارين التصريف",sec2_desc:"15 سؤالاً أصلياً حول خمسة أزمنة. اختر الإجابة الصحيحة أو اكتب الصيغة الصحيحة للفعل بين قوسين.",q_domanda:"سؤال",q_di:"من",q_corrette:"صحيحة",hint_verbo:"الفعل:",ph_answer:"اكتب الصيغة الصحيحة…",ph_required:"اكتب إجابة قبل التحقق",btn_check:"تحقق ✓",feedback_correct:"صحيح!",feedback_wrong_prefix:"الإجابة الصحيحة: ",btn_next:"السؤال التالي →",rt90:"ممتاز! أنت تعرف الأفعال الإيطالية جيداً جداً.",rt70:"عمل رائع! تابع التدرب مع المصرّف أعلاه.",rt50:"بداية جيدة. راجع الأزمنة التي واجهت فيها صعوبة أكبر.",rt0:"لا بأس بالخطأ: استخدم المصرّف لمراجعة كل زمن ثم أعد المحاولة.",btn_restart:"🔄 إعادة المحاولة (ترتيب مختلف)",footer_title:"🏫 هل تريد التعلم في الصف أيضاً؟",footer_desc:"دورات Scuola San Vitale مجانية تماماً. راسلنا لمعرفة المواعيد والمستويات.",footer_wa:"💬 احجز عبر واتساب",footer_test:"🇮🇹 أجرِ اختبار الإيطالية",footer_back:"← العودة إلى الموقع",credit:"محتوى أصلي أنشأته Scuola San Vitale — Caritas Como، لممارسة الإيطالية بحرية ومجاناً."},
+
+  ro:{back:"← Înapoi la site",hero_l1:"Conjugă verbele",hero_l2:"în timp real",hero_sub:"Alege un verb și un timp verbal: vezi imediat conjugarea completă, când se folosește și de ce. Apoi testează-te cu exerciții gratuite.",badge_count:"🔤 17 verbe, 7 timpuri",badge_levels:"🎯 Niveluri A1 → B1",badge_exercises:"✏️ Exerciții interactive",badge_free:"🆓 Complet gratuit",sec1_title:"Alege un verb și un timp",sec1_desc:"Conjugatorul arată imediat conjugarea completă și o scurtă explicație despre când se folosește acel timp verbal.",tab_presente:"Prezent",tab_passatoprossimo:"Perfect compus",tab_imperfetto:"Imperfect",tab_futuro:"Viitor",tab_condizionale:"Condițional",tab_congiuntivo:"Conjunctiv",tab_imperativo:"Imperativ",lbl_verbo:"Verb",use_presente:'Acțiuni obișnuite, adevăruri generale și, în vorbire, și planuri imediate ("Mâine <strong>parto</strong> spre Como").',use_passatoProssimo:'Trecutul de zi cu zi pentru acțiuni încheiate. Se formează cu <strong>avere</strong> sau <strong>essere</strong> + participiu trecut.',use_imperfetto:'Descrieri, obiceiuri trecute și acțiuni fără o limită clară în timp: "În copilărie <strong>giocavo</strong> mereu afară".',use_futuro:'Planuri și previziuni, dar și o presupunere despre prezent: "Nu răspunde, probabil <strong>sarà</strong> ocupat".',use_condizionale:'Cereri politicoase, dorințe și ipoteze: "<strong>Vorrei</strong> o cafea", "<strong>Potresti</strong> repeta?".',use_congiuntivo:'Opinii, îndoieli și dorințe, de obicei după "che": "Cred că e <strong>sia</strong> târziu", "Sper că tu <strong>venga</strong>".',use_imperativo:'Ordine, instrucțiuni și invitații directe: "<strong>Vieni</strong> aici!", "<strong>Aspetti</strong> un moment, doamnă".',imperativo_note_prefix:"Cu",th_persona:"Persoana",th_forma:"Forma",sec2_title:"Testează-te: exerciții de conjugare",sec2_desc:"15 întrebări originale despre cinci timpuri verbale. Alege răspunsul corect sau scrie forma corectă a verbului din paranteză.",q_domanda:"Întrebarea",q_di:"din",q_corrette:"corecte",hint_verbo:"Verb:",ph_answer:"Scrie forma corectă…",ph_required:"Scrie un răspuns înainte de a verifica",btn_check:"Verifică ✓",feedback_correct:"Corect!",feedback_wrong_prefix:"Răspunsul corect: ",btn_next:"Întrebarea următoare →",rt90:"Excelent! Cunoști foarte bine verbele italiene.",rt70:"Treabă excelentă! Continuă să exersezi cu conjugatorul de mai sus.",rt50:"Un început bun. Recapitulează timpurile la care ai avut mai multe dificultăți.",rt0:"Nu-i nimic dacă greșești: folosește conjugatorul ca să recapitulezi fiecare timp și încearcă din nou.",btn_restart:"🔄 Încearcă din nou (altă ordine)",footer_title:"🏫 Vrei să înveți și la clasă?",footer_desc:"Cursurile Scuola San Vitale sunt complet gratuite. Scrie-ne ca să afli orarul și nivelurile.",footer_wa:"💬 Rezervă pe WhatsApp",footer_test:"🇮🇹 Fă Testul de Italiană",footer_back:"← Înapoi la site",credit:"Conținut original creat de Scuola San Vitale — Caritas Como, pentru practica liberă și gratuită a limbii italiene."},
+
+  sq:{back:"← Kthehu te faqja",hero_l1:"Zgjedho foljet",hero_l2:"në kohë reale",hero_sub:"Zgjidh një folje dhe një kohë: shiko menjëherë zgjedhimin e plotë, kur përdoret dhe pse. Pastaj provo veten me ushtrime falas.",badge_count:"🔤 17 folje, 7 kohë",badge_levels:"🎯 Nivele A1 → B1",badge_exercises:"✏️ Ushtrime interaktive",badge_free:"🆓 Plotësisht falas",sec1_title:"Zgjidh një folje dhe një kohë",sec1_desc:"Zgjedhuesi tregon menjëherë zgjedhimin e plotë dhe një shpjegim të shkurtër se kur përdoret ajo kohë foljore.",tab_presente:"E tashmja",tab_passatoprossimo:"E kryera e afërt",tab_imperfetto:"E pakryera",tab_futuro:"E ardhmja",tab_condizionale:"Kushtorja",tab_congiuntivo:"Lidhorja",tab_imperativo:"Urdhërorja",lbl_verbo:"Folja",use_presente:'Veprime të zakonshme, të vërteta të përgjithshme dhe, në të folur, edhe plane të menjëhershme ("Nesër <strong>parto</strong> për Como").',use_passatoProssimo:'E kaluara e përditshme për veprime të përfunduara. Formohet me <strong>avere</strong> ose <strong>essere</strong> + pjesore e kaluar.',use_imperfetto:'Përshkrime, zakone të kaluara dhe veprime pa një kufi të qartë kohor: "Si fëmijë <strong>giocavo</strong> gjithmonë jashtë".',use_futuro:'Plane dhe parashikime, por edhe një supozim për të tashmen: "Nuk përgjigjet, ndoshta <strong>sarà</strong> i zënë".',use_condizionale:'Kërkesa të sjellshme, dëshira dhe hipoteza: "<strong>Vorrei</strong> një kafe", "<strong>Potresti</strong> të përsërisësh?".',use_congiuntivo:'Mendime, dyshime dhe dëshira, zakonisht pas "che": "Mendoj se <strong>sia</strong> vonë", "Shpresoj që ti <strong>venga</strong>".',use_imperativo:'Urdhra, udhëzime dhe ftesa direkte: "<strong>Vieni</strong> këtu!", "<strong>Aspetti</strong> një moment, zonjë".',imperativo_note_prefix:"Me",th_persona:"Veta",th_forma:"Forma",sec2_title:"Provo veten: ushtrime zgjedhimi",sec2_desc:"15 pyetje origjinale për pesë kohë foljore. Zgjidh përgjigjen e saktë ose shkruaj formën e saktë të foljes në kllapa.",q_domanda:"Pyetja",q_di:"nga",q_corrette:"të sakta",hint_verbo:"Folja:",ph_answer:"Shkruaj formën e saktë…",ph_required:"Shkruaj një përgjigje para se të kontrollosh",btn_check:"Kontrollo ✓",feedback_correct:"Saktë!",feedback_wrong_prefix:"Përgjigja e saktë: ",btn_next:"Pyetja tjetër →",rt90:"Shkëlqyeshëm! I njeh shumë mirë foljet italiane.",rt70:"Punë e shkëlqyer! Vazhdo të praktikosh me zgjedhuesin më lart.",rt50:"Fillim i mirë. Rishiko kohët me të cilat pate më shumë vështirësi.",rt0:"Nuk ka gjë të gabosh: përdor zgjedhuesin për të rishikuar çdo kohë, pastaj provo përsëri.",btn_restart:"🔄 Provo përsëri (renditje tjetër)",footer_title:"🏫 Dëshiron të mësosh edhe në klasë?",footer_desc:"Kurset e Scuola San Vitale janë plotësisht falas. Na shkruaj për oraret dhe nivelet.",footer_wa:"💬 Rezervo në WhatsApp",footer_test:"🇮🇹 Bëj Testin e Italishtes",footer_back:"← Kthehu te faqja",credit:"Përmbajtje origjinale krijuar nga Scuola San Vitale — Caritas Como, për praktikën e lirë dhe falas të italishtes."},
+
+  zh:{back:"← 返回首页",hero_l1:"实时",hero_l2:"动词变位",hero_sub:"选择一个动词和一个时态：立即看到完整的变位、使用场合和原因。然后用免费练习测试自己。",badge_count:"🔤 17个动词，7种时态",badge_levels:"🎯 A1 → B1 级别",badge_exercises:"✏️ 互动练习",badge_free:"🆓 完全免费",sec1_title:"选择一个动词和一个时态",sec1_desc:"变位器会立即显示完整的变位，并简要说明该时态的使用场合。",tab_presente:"现在时",tab_passatoprossimo:"近过去时",tab_imperfetto:"未完成过去时",tab_futuro:"将来时",tab_condizionale:"条件式",tab_congiuntivo:"虚拟式",tab_imperativo:"命令式",lbl_verbo:"动词",use_presente:'习惯性动作、普遍真理，在口语中也用于表示近期计划（"明天我<strong>parto</strong>去科莫"）。',use_passatoProssimo:'日常用语中表示已完成动作的过去时。由<strong>avere</strong>或<strong>essere</strong> + 过去分词构成。',use_imperfetto:'描述、过去的习惯以及没有明确时间界限的动作："小时候我总是<strong>giocavo</strong>在外面玩"。',use_futuro:'计划和预测，也可用于对现在的推测："他不接电话，可能<strong>sarà</strong>在忙"。',use_condizionale:'礼貌的请求、愿望和假设："<strong>Vorrei</strong>一杯咖啡"，"<strong>Potresti</strong>再说一遍吗？"。',use_congiuntivo:'观点、怀疑和愿望，通常在"che"之后："我觉得<strong>sia</strong>已经很晚了"，"希望你<strong>venga</strong>"。',use_imperativo:'直接的命令、指示和邀请："<strong>Vieni</strong>这里！"，"<strong>Aspetti</strong>一下，女士"。',imperativo_note_prefix:"对于",th_persona:"人称",th_forma:"形式",sec2_title:"测试自己：变位练习",sec2_desc:"15道关于五种时态的原创题目。选择正确答案或在括号内写出动词的正确形式。",q_domanda:"第",q_di:"题，共",q_corrette:"题正确",hint_verbo:"动词：",ph_answer:"写出正确的形式…",ph_required:"请先写下答案再检查",btn_check:"检查 ✓",feedback_correct:"正确！",feedback_wrong_prefix:"正确答案：",btn_next:"下一题 →",rt90:"太棒了！你对意大利语动词掌握得很好。",rt70:"做得很好！继续使用上面的变位器练习。",rt50:"好的开始。复习一下你遇到困难较多的时态。",rt0:"犯错没关系：用变位器复习每个时态，然后再试一次。",btn_restart:"🔄 重新开始（不同顺序）",footer_title:"🏫 想在课堂上也学习吗？",footer_desc:"Scuola San Vitale 的课程完全免费。给我们写信了解时间表和级别。",footer_wa:"💬 通过WhatsApp预约",footer_test:"🇮🇹 做意大利语测试",footer_back:"← 返回首页",credit:"原创内容由 Scuola San Vitale — Caritas Como 制作，供免费自由练习意大利语。"},
+
+  tl:{back:"← Bumalik sa site",hero_l1:"I-conjugate ang mga pandiwa",hero_l2:"sa totoong oras",hero_sub:"Pumili ng pandiwa at panahunan: makita kaagad ang buong conjugation, kailan ginagamit at bakit. Pagkatapos, subukan ang sarili sa libreng mga ehersisyo.",badge_count:"🔤 17 pandiwa, 7 panahunan",badge_levels:"🎯 Mga antas A1 → B1",badge_exercises:"✏️ Interactive na mga ehersisyo",badge_free:"🆓 Ganap na libre",sec1_title:"Pumili ng pandiwa at panahunan",sec1_desc:"Ipinapakita agad ng conjugator ang buong conjugation at maikling paliwanag kung kailan ginagamit ang panahunang iyon.",tab_presente:"Kasalukuyan",tab_passatoprossimo:"Nakaraang ginawa",tab_imperfetto:"Di-ganap na nakaraan",tab_futuro:"Hinaharap",tab_condizionale:"Kondisyunal",tab_congiuntivo:"Subjuntibo",tab_imperativo:"Utos",lbl_verbo:"Pandiwa",use_presente:'Mga karaniwang gawain, pangkalahatang katotohanan, at sa pananalita, pati na rin agarang plano ("Bukas ako ay <strong>parto</strong> papuntang Como").',use_passatoProssimo:'Ang pang-araw-araw na nakaraan para sa natapos na mga aksyon. Nabubuo gamit ang <strong>avere</strong> o <strong>essere</strong> + past participle.',use_imperfetto:'Mga paglalarawan, dating ugali, at mga aksyong walang malinaw na hangganan sa oras: "Noong bata ako, lagi akong <strong>giocavo</strong> sa labas".',use_futuro:'Mga plano at hula, pero pati na rin palagay tungkol sa kasalukuyan: "Hindi sumasagot, baka <strong>sarà</strong> siya abala".',use_condizionale:'Magagandang hiling, pagnanais, at mga haka-haka: "<strong>Vorrei</strong> ng kape", "<strong>Potresti</strong> ulitin mo?".',use_congiuntivo:'Opinyon, pag-aalinlangan, at pagnanais, karaniwan pagkatapos ng "che": "Sa tingin ko <strong>sia</strong> na huli na", "Sana ikaw ay <strong>venga</strong>".',use_imperativo:'Direktang utos, tagubilin, at paanyaya: "<strong>Vieni</strong> dito!", "<strong>Aspetti</strong> sandali po, ma\'am".',imperativo_note_prefix:"Sa",th_persona:"Panauhan",th_forma:"Anyo",sec2_title:"Subukan ang sarili: mga ehersisyo sa conjugation",sec2_desc:"15 orihinal na tanong tungkol sa limang panahunan. Piliin ang tamang sagot o isulat ang tamang anyo ng pandiwa sa loob ng panaklong.",q_domanda:"Tanong",q_di:"ng",q_corrette:"tama",hint_verbo:"Pandiwa:",ph_answer:"Isulat ang tamang anyo…",ph_required:"Sumulat muna ng sagot bago suriin",btn_check:"Suriin ✓",feedback_correct:"Tama!",feedback_wrong_prefix:"Tamang sagot: ",btn_next:"Susunod na tanong →",rt90:"Napakahusay! Alam mo nang mabuti ang mga pandiwang Italyano.",rt70:"Magaling na trabaho! Magpatuloy sa pagsasanay gamit ang conjugator sa itaas.",rt50:"Magandang simula. Balikan ang mga panahunang mas nahirapan ka.",rt0:"Ayos lang ang magkamali: gamitin ang conjugator para balikan ang bawat panahunan, pagkatapos subukan muli.",btn_restart:"🔄 Subukan muli (ibang pagkakasunod-sunod)",footer_title:"🏫 Gusto mo bang mag-aral din sa klase?",footer_desc:"Ganap na libre ang mga kurso ng Scuola San Vitale. Mag-message sa amin para malaman ang iskedyul at antas.",footer_wa:"💬 Mag-book sa WhatsApp",footer_test:"🇮🇹 Kunin ang Pagsusulit sa Italyano",footer_back:"← Bumalik sa site",credit:"Orihinal na nilalaman na ginawa ng Scuola San Vitale — Caritas Como, para sa libre at malayang pagsasanay ng Italyano."},
+
+  uk:{back:"← Повернутися на сайт",hero_l1:"Дієвідмінюй дієслова",hero_l2:"у реальному часі",hero_sub:"Обери дієслово і час: одразу побач повну дієвідміну, коли вона використовується і чому. Потім перевір себе безкоштовними вправами.",badge_count:"🔤 17 дієслів, 7 часів",badge_levels:"🎯 Рівні A1 → B1",badge_exercises:"✏️ Інтерактивні вправи",badge_free:"🆓 Повністю безкоштовно",sec1_title:"Обери дієслово і час",sec1_desc:"Дієвідмінювач одразу показує повну дієвідміну і коротке пояснення, коли використовується цей час.",tab_presente:"Теперішній",tab_passatoprossimo:"Минулий доконаний",tab_imperfetto:"Імперфект",tab_futuro:"Майбутній",tab_condizionale:"Умовний",tab_congiuntivo:"Кон'юнктив",tab_imperativo:"Наказовий",lbl_verbo:"Дієслово",use_presente:'Звичні дії, загальні істини, а в розмовній мові — й найближчі плани ("Завтра я <strong>parto</strong> до Комо").',use_passatoProssimo:'Повсякденне минуле для завершених дій. Утворюється з <strong>avere</strong> або <strong>essere</strong> + дієприкметник минулого часу.',use_imperfetto:'Описи, минулі звички та дії без чіткої межі в часі: "У дитинстві я завжди <strong>giocavo</strong> надворі".',use_futuro:'Плани й прогнози, а також припущення щодо теперішнього: "Не відповідає, мабуть <strong>sarà</strong> зайнятий".',use_condizionale:'Ввічливі прохання, бажання та припущення: "<strong>Vorrei</strong> каву", "<strong>Potresti</strong> повторити?".',use_congiuntivo:'Думки, сумніви й бажання, зазвичай після "che": "Думаю, що <strong>sia</strong> вже пізно", "Сподіваюся, що ти <strong>venga</strong>".',use_imperativo:'Прямі накази, інструкції та запрошення: "<strong>Vieni</strong> сюди!", "<strong>Aspetti</strong> хвилинку, пані".',imperativo_note_prefix:"З",th_persona:"Особа",th_forma:"Форма",sec2_title:"Перевір себе: вправи на дієвідміну",sec2_desc:"15 оригінальних запитань про п'ять часів. Обери правильну відповідь або напиши правильну форму дієслова в дужках.",q_domanda:"Питання",q_di:"з",q_corrette:"правильних",hint_verbo:"Дієслово:",ph_answer:"Напиши правильну форму…",ph_required:"Напиши відповідь перед перевіркою",btn_check:"Перевірити ✓",feedback_correct:"Правильно!",feedback_wrong_prefix:"Правильна відповідь: ",btn_next:"Наступне питання →",rt90:"Відмінно! Ти дуже добре знаєш італійські дієслова.",rt70:"Чудова робота! Продовжуй практикуватися з дієвідмінювачем вище.",rt50:"Хороший початок. Повтори часи, з якими було найбільше труднощів.",rt0:"Нічого страшного, якщо помилився: використай дієвідмінювач, щоб повторити кожен час, і спробуй ще раз.",btn_restart:"🔄 Спробувати ще раз (інший порядок)",footer_title:"🏫 Хочеш навчатися й у класі?",footer_desc:"Курси Scuola San Vitale повністю безкоштовні. Напиши нам, щоб дізнатися розклад і рівні.",footer_wa:"💬 Записатись через WhatsApp",footer_test:"🇮🇹 Пройти Тест з італійської",footer_back:"← Повернутися на сайт",credit:"Оригінальний контент створено Scuola San Vitale — Caritas Como, для вільної та безкоштовної практики італійської."},
+
+  fr:{back:"← Retour au site",hero_l1:"Conjugue les verbes",hero_l2:"en temps réel",hero_sub:"Choisis un verbe et un temps : vois immédiatement la conjugaison complète, quand l'utiliser et pourquoi. Puis teste-toi avec des exercices gratuits.",badge_count:"🔤 17 verbes, 7 temps",badge_levels:"🎯 Niveaux A1 → B1",badge_exercises:"✏️ Exercices interactifs",badge_free:"🆓 Entièrement gratuit",sec1_title:"Choisis un verbe et un temps",sec1_desc:"Le conjugueur affiche immédiatement la conjugaison complète et une brève explication de quand utiliser ce temps.",tab_presente:"Présent",tab_passatoprossimo:"Passé composé",tab_imperfetto:"Imparfait",tab_futuro:"Futur",tab_condizionale:"Conditionnel",tab_congiuntivo:"Subjonctif",tab_imperativo:"Impératif",lbl_verbo:"Verbe",use_presente:'Actions habituelles, vérités générales et, à l\'oral, aussi des projets immédiats ("Demain je <strong>parto</strong> pour Côme").',use_passatoProssimo:'Le passé de tous les jours pour les actions terminées. Se forme avec <strong>avere</strong> ou <strong>essere</strong> + participe passé.',use_imperfetto:'Descriptions, habitudes passées et actions sans limite nette dans le temps : "Enfant, je <strong>giocavo</strong> toujours dehors".',use_futuro:'Projets et prévisions, mais aussi une supposition sur le présent : "Il ne répond pas, il <strong>sarà</strong> sûrement occupé".',use_condizionale:'Demandes polies, souhaits et hypothèses : "<strong>Vorrei</strong> un café", "<strong>Potresti</strong> répéter ?".',use_congiuntivo:'Opinions, doutes et souhaits, généralement après "che" : "Je pense que c\'est <strong>sia</strong> tard", "J\'espère que tu <strong>venga</strong>".',use_imperativo:'Ordres, instructions et invitations directes : "<strong>Vieni</strong> ici !", "<strong>Aspetti</strong> un instant, madame".',imperativo_note_prefix:"Avec",th_persona:"Personne",th_forma:"Forme",sec2_title:"Teste-toi : exercices de conjugaison",sec2_desc:"15 questions originales sur cinq temps verbaux. Choisis la bonne réponse ou écris la forme correcte du verbe entre parenthèses.",q_domanda:"Question",q_di:"sur",q_corrette:"correctes",hint_verbo:"Verbe :",ph_answer:"Écris la forme correcte…",ph_required:"Écris une réponse avant de vérifier",btn_check:"Vérifier ✓",feedback_correct:"Correct !",feedback_wrong_prefix:"Réponse correcte : ",btn_next:"Question suivante →",rt90:"Excellent ! Tu connais très bien les verbes italiens.",rt70:"Excellent travail ! Continue à t'entraîner avec le conjugueur ci-dessus.",rt50:"Bon début. Revois les temps avec lesquels tu as eu le plus de mal.",rt0:"Ce n'est pas grave de se tromper : utilise le conjugueur pour revoir chaque temps, puis réessaie.",btn_restart:"🔄 Réessayer (ordre différent)",footer_title:"🏫 Tu veux aussi apprendre en classe ?",footer_desc:"Les cours de la Scuola San Vitale sont entièrement gratuits. Écris-nous pour connaître les horaires et les niveaux.",footer_wa:"💬 Réservation par WhatsApp",footer_test:"🇮🇹 Fais le Test d'italien",footer_back:"← Retour au site",credit:"Contenus originaux créés par la Scuola San Vitale — Caritas Como, pour la pratique libre et gratuite de l'italien."},
+
+  en:{back:"← Back to the site",hero_l1:"Conjugate verbs",hero_l2:"in real time",hero_sub:"Pick a verb and a tense: see the full conjugation instantly, when it's used and why. Then test yourself with free exercises.",badge_count:"🔤 17 verbs, 7 tenses",badge_levels:"🎯 Levels A1 → B1",badge_exercises:"✏️ Interactive exercises",badge_free:"🆓 Completely free",sec1_title:"Pick a verb and a tense",sec1_desc:"The conjugator instantly shows the full conjugation and a short note on when that tense is used.",tab_presente:"Present",tab_passatoprossimo:"Present perfect",tab_imperfetto:"Imperfect",tab_futuro:"Future",tab_condizionale:"Conditional",tab_congiuntivo:"Subjunctive",tab_imperativo:"Imperative",lbl_verbo:"Verb",use_presente:'Everyday actions, general truths and, in speech, immediate plans too ("Tomorrow I\'m <strong>parto</strong> for Como").',use_passatoProssimo:'The everyday past for completed actions. Formed with <strong>avere</strong> or <strong>essere</strong> + past participle.',use_imperfetto:'Descriptions, past habits and actions with no clear time boundary: "As a child I always <strong>giocavo</strong> outside".',use_futuro:'Plans and predictions, but also a guess about the present: "He\'s not answering, he\'s probably <strong>sarà</strong> busy".',use_condizionale:'Polite requests, wishes and hypotheses: "<strong>Vorrei</strong> a coffee", "<strong>Potresti</strong> repeat that?".',use_congiuntivo:'Opinions, doubts and wishes, usually after "che": "I think it\'s <strong>sia</strong> late", "I hope you <strong>venga</strong>".',use_imperativo:'Direct orders, instructions and invitations: "<strong>Vieni</strong> here!", "<strong>Aspetti</strong> a moment, ma\'am".',imperativo_note_prefix:"With",th_persona:"Person",th_forma:"Form",sec2_title:"Test yourself: conjugation exercises",sec2_desc:"15 original questions on five tenses. Choose the right answer or write the correct form of the verb in brackets.",q_domanda:"Question",q_di:"of",q_corrette:"correct",hint_verbo:"Verb:",ph_answer:"Write the correct form…",ph_required:"Write an answer before checking",btn_check:"Check ✓",feedback_correct:"Correct!",feedback_wrong_prefix:"Correct answer: ",btn_next:"Next question →",rt90:"Excellent! You know Italian verbs really well.",rt70:"Great work! Keep practising with the conjugator above.",rt50:"Good start. Review the tenses you found trickiest.",rt0:"It's fine to get it wrong: use the conjugator to review each tense, then try again.",btn_restart:"🔄 Try again (different order)",footer_title:"🏫 Want to learn in class too?",footer_desc:"Scuola San Vitale's courses are completely free. Message us to find out the schedule and levels.",footer_wa:"💬 Book via WhatsApp",footer_test:"🇮🇹 Take the Italian Test",footer_back:"← Back to the site",credit:"Original content created by Scuola San Vitale — Caritas Como, for free, open practice of Italian."}
+};
+
+let currentLang = 'it';
+
+function setLang(lang){
+  if (!VT[lang]) return;
+  currentLang = lang;
+  try { localStorage.setItem('ssv_lang', lang); } catch(e) {}
+  const tr = VT[lang];
+  const rtl = lang === 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+  document.title = tr.hero_l1 + ' ' + tr.hero_l2 + ' — Scuola San Vitale';
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (tr[k] !== undefined) { if (tr[k].includes('<')) el.innerHTML = tr[k]; else el.textContent = tr[k]; }
+  });
+
+  document.querySelectorAll('.lang-switcher button').forEach(b => {
+    b.classList.remove('active');
+    if (b.getAttribute('onclick') === `setLang('${lang}')`) b.classList.add('active');
+  });
+
+  // The conjugation table's headers and the tense-usage note are generated by
+  // JS, not tagged with data-i18n — refresh them so switching language never
+  // needs a reload. (Harmless before the first render: verbSelect exists by
+  // the time init calls setLang, see bottom of this script.)
+  if (typeof refreshConjugator === 'function') refreshConjugator();
+  // The next-question button's label is static here ("Prossima domanda" never
+  // becomes "Vedi risultati"), so a plain data-i18n swap covers it too.
+}
+
+/* Same language the visitor picked on index.html/test.html (Italian when none is stored). */
+setLang((() => { try { return localStorage.getItem('ssv_lang'); } catch(e) { return null; } })() || 'it');
+startQuiz();
 </script>
 
 <script>
