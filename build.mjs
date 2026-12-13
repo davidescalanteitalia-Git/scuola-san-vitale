@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 const ORIGIN = 'https://scuolasanvitale.d4digitalstudio.it';
 const DEFAULT_LANG = 'it';
 const OG_LOCALE = { it: 'it_IT', es: 'es_ES', ar: 'ar_AR', ro: 'ro_RO', sq: 'sq_AL', zh: 'zh_CN', tl: 'tl_PH', uk: 'uk_UA', fr: 'fr_FR', en: 'en_GB' };
-const STATIC_FILES = ['test.html', 'materiale.html', 'verbi.html', 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'robots.txt'];
+const STATIC_FILES = ['test.html', 'materiale.html', 'verbi.html', 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'robots.txt', 'llms.txt'];
 const STATIC_DIRS = ['assets', 'audio'];
 
 const fail = (msg) => { console.error('build.mjs: ' + msg); process.exit(1); };
