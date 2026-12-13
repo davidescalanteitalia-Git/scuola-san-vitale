@@ -15,7 +15,11 @@ COPY --from=build /src/dist/ /usr/share/nginx/html/
 
 # Configuración nginx (gzip, caché y 404 reales). `nginx -t` hace fallar el build
 # si la configuración es inválida, en vez de fallar el contenedor ya desplegado.
+# security-headers.conf va fuera de conf.d/: nginx incluye *.conf de esa
+# carpeta automaticamente en el contexto http, y este snippet solo debe
+# cargarse donde lo incluimos a mano (dentro de cada location).
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY security-headers.conf /etc/nginx/security-headers.conf
 RUN nginx -t
 
 EXPOSE 80
